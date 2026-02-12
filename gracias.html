@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gracias - Proyecto San José en Casa</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --verde-oscuro: #1e5e3e;
+            --verde-medio: #2d8659;
+            --verde-claro: #4caf50;
+            --verde-muy-claro: #e8f5e9;
+            --verde-fondo: #f1f8e9;
+        }
+        
+        body {
+            background-color: var(--verde-fondo);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px; /* Añadido para que no toque los bordes en móviles */
+            box-sizing: border-box;
+        }
+        
+        .thank-you-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 100%; /* Asegura que ocupe el ancho disponible sin superar el max-width */
+            border-top: 5px solid var(--verde-medio);
+        }
+        
+        .thank-you-icon {
+            font-size: 4rem;
+            color: var(--verde-claro);
+            margin-bottom: 20px;
+        }
+        
+        .thank-you-title {
+            color: var(--verde-oscuro);
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .thank-you-message {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .btn-home {
+            background-color: var(--verde-medio);
+            border-color: var(--verde-medio);
+            padding: 12px 30px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            width: 100%; /* Hacemos el botón ancho en móviles para mejor usabilidad */
+        }
+        
+        .btn-home:hover {
+            background-color: var(--verde-oscuro);
+            border-color: var(--verde-oscuro);
+            transform: translateY(-2px);
+        }
+
+        /* --- ESTILOS RESPONSIVOS --- */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px; /* Reducimos el padding del body */
+            }
+
+            .thank-you-container {
+                padding: 25px; /* Reducimos el padding del contenedor */
+            }
+            
+            .thank-you-icon {
+                font-size: 3rem; /* Hacemos el ícono más pequeño */
+            }
+
+            .thank-you-title {
+                font-size: 1.75rem; /* Ajustamos el tamaño del título */
+            }
+
+            .thank-you-message {
+                font-size: 1rem; /* Ajustamos el tamaño del texto */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="thank-you-container">
+        <div class="thank-you-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h1 class="thank-you-title">¡Formulario Recibido!</h1>
+        <p class="thank-you-message">
+            Gracias por completar este formulario. Valoramos mucho que hayas dedicado tu tiempo a hacerlo. Muy pronto nos pondremos en contacto contigo para continuar con el proceso.
+        </p>
+        <a href="index.html" class="btn btn-success btn-home">
+            <i class="fas fa-edit me-2"></i> Realizar otro registro
+        </a>
+        <br>
+        <br>
+        <p class="thank-you-message">
+            En caso que no quieras realizar otro registro cierra la pestaña
+        </p>
+    </div>
+</body>
+</html>

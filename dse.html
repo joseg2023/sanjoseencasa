@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario San José en Casa</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        /* Colores en tonalidades de verde */
+        :root {
+            --verde-oscuro: #1e5e3e;
+            --verde-medio: #2d8659;
+            --verde-claro: #4caf50;
+            --verde-muy-claro: #e8f5e9;
+            --verde-fondo: #f1f8e9;
+        }
+        
+        body {
+            background-color: var(--verde-fondo);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .card {
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: none;
+            border-radius: 8px;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--verde-medio), var(--verde-claro));
+            color: white;
+            font-weight: bold;
+            border-radius: 8px 8px 0 0 !important;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--verde-claro);
+            box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--verde-medio);
+            border-color: var(--verde-medio);
+        }
+        
+        .btn-primary {
+            background-color: var(--verde-medio);
+            border-color: var(--verde-medio);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--verde-oscuro);
+            border-color: var(--verde-oscuro);
+        }
+        
+        .btn-success {
+            background-color: var(--verde-claro);
+            border-color: var(--verde-claro);
+        }
+        
+        .btn-success:hover {
+            background-color: var(--verde-medio);
+            border-color: var(--verde-medio);
+        }
+        
+        .wizard-container {
+            width: 100%;
+            margin: 0;
+            padding: 15px;
+        }
+        
+        .wizard-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+            flex-wrap: wrap;
+        }
+        
+        .wizard-step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+            min-width: 100px;
+            margin-bottom: 10px;
+        }
+        
+        .wizard-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 25px;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background-color: #ddd;
+            z-index: 1;
+        }
+        
+        .wizard-step.completed:not(:last-child)::after {
+            background-color: var(--verde-medio);
+        }
+        
+        .step-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+        
+        .wizard-step.active .step-icon {
+            background-color: var(--verde-medio);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .wizard-step.completed .step-icon {
+            background-color: var(--verde-medio);
+            color: white;
+        }
+        
+        .wizard-step .step-title {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .wizard-step.active .step-title {
+            color: var(--verde-oscuro);
+            font-weight: bold;
+        }
+        
+        .wizard-step.completed .step-title {
+            color: var(--verde-medio);
+        }
+        
+        .form-section {
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            gap: 10px;
+        }
+        
+        .buttons-right-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .navigation-buttons .btn {
+            flex: 0 0 auto;
+            width: auto;
+        }
+        
+        .progress-container {
+            margin-bottom: 30px;
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .progress {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, var(--verde-medio), var(--verde-claro));
+            transition: width 0.5s ease;
+        }
+        
+        .header-container, .footer-container {
+            background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .logo-container {
+            text-align: center;
+        }
+        
+        .logo-container i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .main-container {
+            padding: 20px 0;
+            min-height: calc(100vh - 200px);
+        }
+        
+        .info-box {
+            background-color: var(--verde-muy-claro);
+            border-left: 4px solid var(--verde-medio);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .required-field::after {
+            content: " *";
+            color: #d32f2f;
+        }
+        
+        .enseres-card {
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .enseres-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--verde-oscuro);
+        }
+        
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            /* Ocultar completamente el wizard-header en móviles */
+            .wizard-header {
+                display: none;
+            }
+            
+            /* Ajustar el espaciado superior del contenedor principal */
+            .main-container {
+                padding-top: 10px;
+            }
+            
+            .checkbox-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+            }
+            
+            .navigation-buttons button {
+                width: 100%;
+            }
+            
+            .wizard-container {
+                padding: 10px;
+            }
+            
+            .card-body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header-container">
+        <div class="container-fluid">
+            <div class="logo-container">
+                <i class="fas fa-leaf"></i>
+                <h1>PROYECTO SAN JOSÉ EN CASA</h1>
+                <p class="lead">Formulario de Registro Socioeconómico</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="container-fluid">
+            <!-- Wizard Container -->
+            <div class="wizard-container">
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Progreso del formulario</span>
+                        <span id="progress-percentage">0%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                
+                <!-- Wizard Header -->
+                <div class="wizard-header">
+                    <div class="wizard-step active" data-step="1">
+                        <div class="step-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="step-title">Datos Personales</div>
+                    </div>
+                    <div class="wizard-step" data-step="2">
+                        <div class="step-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="step-title">Condiciones de Habitabilidad</div>
+                    </div>
+                    <div class="wizard-step" data-step="3">
+                        <div class="step-icon">
+                            <i class="fas fa-plug"></i>
+                        </div>
+                        <div class="step-title">Servicios</div>
+                    </div>
+                    <div class="wizard-step" data-step="4">
+                        <div class="step-icon">
+                            <i class="fas fa-couch"></i>
+                        </div>
+                        <div class="step-title">Enseres</div>
+                    </div>
+                    <div class="wizard-step" data-step="5">
+                        <div class="step-icon">
+                            <i class="fas fa-hammer"></i>
+                        </div>
+                        <div class="step-title">Mejoras</div>
+                    </div>
+                </div>
+                
+                <!-- Form -->
+                <form id="sanjose-form">
+                    <!-- Step 1: Datos Personales -->
+                    <div class="form-section active" id="step-1">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="fas fa-user me-2"></i> DATOS PERSONALES
+                            </div>
+                            <div class="card-body">
+                                <div class="info-box">
+                                    <i class="fas fa-info-circle me-2"></i> Por favor, complete los siguientes datos personales. Los campos marcados con asteriscos (*) son obligatorios.
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-lg-6 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="nombre-completo" class="form-label required-field">Nombre completo</label>
+                                            <input type="text" class="form-control" id="nombre-completo" name="nombre_completo" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="cedula" class="form-label required-field">Número de cédula de identidad</label>
+                                            <input type="text" class="form-control" id="cedula" name="cedula" required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Condiciones de Habitabilidad -->
+                    <div class="form-section" id="step-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="fas fa-home me-2"></i> CONDICIONES DE HABITABILIDAD
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="tipo-vivienda" class="form-label required-field">Tipo de vivienda</label>
+                                            <select class="form-select" id="tipo-vivienda" name="tipo_vivienda" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Rancho">Rancho</option>
+                                                <option value="Casa">Casa</option>
+                                                <option value="Apartamento">Apartamento</option>
+                                                <option value="Quinta">Quinta</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="tenencia-vivienda" class="form-label required-field">Tenencia de la vivienda</label>
+                                            <select class="form-select" id="tenencia-vivienda" name="tenencia_vivienda" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Propia">Propia</option>
+                                                <option value="Familiar">Familiar</option>
+                                                <option value="Prestada">Prestada</option>
+                                                <option value="Alquilada">Alquilada</option>
+                                                <option value="En proceso de compra">En proceso de compra</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="dispones-terreno" class="form-label">¿Dispones de un terreno para construir?</label>
+                                            <select class="form-select" id="dispones-terreno" name="dispones_terreno" disabled>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Si">Sí</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                            <small class="form-text text-muted">Este campo se habilita solo si la tenencia de la vivienda no es propia</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="num-habitaciones" class="form-label required-field">Número de habitaciones que tiene la vivienda</label>
+                                            <input type="number" class="form-control" id="num-habitaciones" name="num_habitaciones" min="1" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row mt-4">
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="material-paredes" class="form-label required-field">Material predominante de las paredes</label>
+                                            <select class="form-select" id="material-paredes" name="material_paredes" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Bloque">Bloque</option>
+                                                <option value="Madera">Madera</option>
+                                                <option value="Adobe">Adobe</option>
+                                                <option value="Bahareque">Bahareque</option>
+                                                <option value="Otro">Otro</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-8 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="otro-material-paredes" class="form-label">Describa el otro tipo de material de las paredes</label>
+                                            <input type="text" class="form-control" id="otro-material-paredes" name="otro_material_paredes" disabled>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="material-pisos" class="form-label required-field">Material predominante de los pisos</label>
+                                            <select class="form-select" id="material-pisos" name="material_pisos" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Cemento">Cemento</option>
+                                                <option value="Tierra">Tierra</option>
+                                                <option value="Baldosa">Baldosa</option>
+                                                <option value="Madera">Madera</option>
+                                                <option value="Otro">Otro</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-8 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="otro-material-pisos" class="form-label">Describa el otro tipo de material del piso</label>
+                                            <input type="text" class="form-control" id="otro-material-pisos" name="otro_material_pisos" disabled>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="material-techo" class="form-label required-field">Material predominante del techo</label>
+                                            <select class="form-select" id="material-techo" name="material_techo" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Zinc">Zinc</option>
+                                                <option value="Abesto">Abesto</option>
+                                                <option value="Placa">Placa</option>
+                                                <option value="Machimbrado">Machimbrado</option>
+                                                <option value="Plata banda">Plata banda</option>
+                                                <option value="Otro">Otro</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-8 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="otro-material-techo" class="form-label">Describa el otro tipo de material del techo</label>
+                                            <input type="text" class="form-control" id="otro-material-techo" name="otro_material_techo" disabled>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row mt-4">
+                                    <div class="col-lg-6 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="planificado-compra" class="form-label required-field">¿Has planificado la compra de una vivienda construida o en proceso de construcción?</label>
+                                            <select class="form-select" id="planificado-compra" name="planificado_compra" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Si">Sí</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="planificado-reparaciones" class="form-label required-field">¿Has planificado hacer reparaciones y/o mejoras a tu vivienda?</label>
+                                            <select class="form-select" id="planificado-reparaciones" name="planificado_reparaciones" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Si">Sí</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Servicios -->
+                    <div class="form-section" id="step-3">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="fas fa-plug me-2"></i> SERVICIOS
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label class="form-label">¿Con cuales de los siguientes servicios cuenta la vivienda en la que estás actualmente?</label>
+                                    <div class="checkbox-grid mt-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="servicio-agua" name="servicios[]" value="Agua">
+                                            <label class="form-check-label" for="servicio-agua">
+                                                Agua
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="servicio-electricidad" name="servicios[]" value="Electricidad">
+                                            <label class="form-check-label" for="servicio-electricidad">
+                                                Electricidad
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="servicio-cable" name="servicios[]" value="Servicio de cable / SimpleTV / Multitel">
+                                            <label class="form-check-label" for="servicio-cable">
+                                                Servicio de cable / SimpleTV / Multitel
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="servicio-internet" name="servicios[]" value="Internet">
+                                            <label class="form-check-label" for="servicio-internet">
+                                                Internet
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="servicio-gas" name="servicios[]" value="Gas">
+                                            <label class="form-check-label" for="servicio-gas">
+                                                Gas
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="servicio-transporte-propio" name="servicios[]" value="Transporte propio">
+                                            <label class="form-check-label" for="servicio-transporte-propio">
+                                                Transporte propio
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="servicio-transporte-publico" name="servicios[]" value="Transporte público">
+                                            <label class="form-check-label" for="servicio-transporte-publico">
+                                                Transporte público
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="servicio-recoleccion" name="servicios[]" value="Servicio de recolección de desechos">
+                                            <label class="form-check-label" for="servicio-recoleccion">
+                                                Servicio de recolección de desechos
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="servicio-pozo-septico" name="servicios[]" value="Pozo séptico">
+                                            <label class="form-check-label" for="servicio-pozo-septico">
+                                                Pozo séptico
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="servicio-cloacas" name="servicios[]" value="Cloacas">
+                                            <label class="form-check-label" for="servicio-cloacas">
+                                                Cloacas
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="servicio-otro" name="servicios[]" value="Otro">
+                                            <label class="form-check-label" for="servicio-otro">
+                                                Otro
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group mt-3">
+                                    <label for="otro-servicio" class="form-label">Describa el otro servicio</label>
+                                    <input type="text" class="form-control" id="otro-servicio" name="otro_servicio" disabled>
+                                </div>
+                                
+                                <div class="form-group mt-3">
+                                    <label for="vivienda-limpieza" class="form-label required-field">¿La vivienda está en condiciones de limpieza y orden?</label>
+                                    <select class="form-select" id="vivienda-limpieza" name="vivienda_limpieza" required>
+                                        <option value="" selected disabled>Seleccione una opción</option>
+                                        <option value="Si">Sí</option>
+                                        <option value="No">No</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4: Enseres -->
+                    <div class="form-section" id="step-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="fas fa-couch me-2"></i> ENSERES
+                            </div>
+                            <div class="card-body">
+                                <!-- NOTA: Este es el bloque completo. Reemplaza todo el <div class="row"> de los enseres con este. -->
+                                <div class="row">
+                                    <!-- Cocina -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="enseres-card">
+                                            <div class="enseres-title">Cocina</div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="cocina-tiene" class="form-label">¿Tiene?</label>
+                                                        <select class="form-select" id="cocina-tiene" name="cocina_tiene">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="cocina-estado" class="form-label">¿Está en buen estado?</label>
+                                                        <select class="form-select" id="cocina-estado" name="cocina_estado">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mt-2">
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label for="cocina-tenencia" class="form-label">Condición de tenencia</label>
+                                                        <select class="form-select" id="cocina-tenencia" name="cocina_tenencia">
+                                                            <option value="" selected disabled>Seleccione una opción</option>
+                                                            <option value="Propio">Propio</option>
+                                                            <option value="Prestado">Prestado</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Nevera -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="enseres-card">
+                                            <div class="enseres-title">Nevera</div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="nevera-tiene" class="form-label">¿Tiene?</label>
+                                                        <select class="form-select" id="nevera-tiene" name="nevera_tiene">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="nevera-estado" class="form-label">¿Está en buen estado?</label>
+                                                        <select class="form-select" id="nevera-estado" name="nevera_estado">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mt-2">
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label for="nevera-tenencia" class="form-label">Condición de tenencia</label>
+                                                        <select class="form-select" id="nevera-tenencia" name="nevera_tenencia">
+                                                            <option value="" selected disabled>Seleccione una opción</option>
+                                                            <option value="Propio">Propio</option>
+                                                            <option value="Prestado">Prestado</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Freezer -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="enseres-card">
+                                            <div class="enseres-title">Freezer</div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="freezer-tiene" class="form-label">¿Tiene?</label>
+                                                        <select class="form-select" id="freezer-tiene" name="freezer_tiene">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="freezer-estado" class="form-label">¿Está en buen estado?</label>
+                                                        <select class="form-select" id="freezer-estado" name="freezer_estado">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mt-2">
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label for="freezer-tenencia" class="form-label">Condición de tenencia</label>
+                                                        <select class="form-select" id="freezer-tenencia" name="freezer_tenencia">
+                                                            <option value="" selected disabled>Seleccione una opción</option>
+                                                            <option value="Propio">Propio</option>
+                                                            <option value="Prestado">Prestado</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Lavadora -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="enseres-card">
+                                            <div class="enseres-title">Lavadora</div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="lavadora-tiene" class="form-label">¿Tiene?</label>
+                                                        <select class="form-select" id="lavadora-tiene" name="lavadora_tiene">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="lavadora-estado" class="form-label">¿Está en buen estado?</label>
+                                                        <select class="form-select" id="lavadora-estado" name="lavadora_estado">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mt-2">
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label for="lavadora-tenencia" class="form-label">Condición de tenencia</label>
+                                                        <select class="form-select" id="lavadora-tenencia" name="lavadora_tenencia">
+                                                            <option value="" selected disabled>Seleccione una opción</option>
+                                                            <option value="Propio">Propio</option>
+                                                            <option value="Prestado">Prestado</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Licuadora -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="enseres-card">
+                                            <div class="enseres-title">Licuadora</div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="licuadora-tiene" class="form-label">¿Tiene?</label>
+                                                        <select class="form-select" id="licuadora-tiene" name="licuadora_tiene">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="licuadora-estado" class="form-label">¿Está en buen estado?</label>
+                                                        <select class="form-select" id="licuadora-estado" name="licuadora_estado">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mt-2">
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label for="licuadora-tenencia" class="form-label">Condición de tenencia</label>
+                                                        <select class="form-select" id="licuadora-tenencia" name="licuadora_tenencia">
+                                                            <option value="" selected disabled>Seleccione una opción</option>
+                                                            <option value="Propio">Propio</option>
+                                                            <option value="Prestado">Prestado</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Microondas -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="enseres-card">
+                                            <div class="enseres-title">Microondas</div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="microondas-tiene" class="form-label">¿Tiene?</label>
+                                                        <select class="form-select" id="microondas-tiene" name="microondas_tiene">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="microondas-estado" class="form-label">¿Está en buen estado?</label>
+                                                        <select class="form-select" id="microondas-estado" name="microondas_estado">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mt-2">
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label for="microondas-tenencia" class="form-label">Condición de tenencia</label>
+                                                        <select class="form-select" id="microondas-tenencia" name="microondas_tenencia">
+                                                            <option value="" selected disabled>Seleccione una opción</option>
+                                                            <option value="Propio">Propio</option>
+                                                            <option value="Prestado">Prestado</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Radio -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="enseres-card">
+                                            <div class="enseres-title">Radio</div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="radio-tiene" class="form-label">¿Tiene?</label>
+                                                        <select class="form-select" id="radio-tiene" name="radio_tiene">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="radio-estado" class="form-label">¿Está en buen estado?</label>
+                                                        <select class="form-select" id="radio-estado" name="radio_estado">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mt-2">
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label for="radio-tenencia" class="form-label">Condición de tenencia</label>
+                                                        <select class="form-select" id="radio-tenencia" name="radio_tenencia">
+                                                            <option value="" selected disabled>Seleccione una opción</option>
+                                                            <option value="Propio">Propio</option>
+                                                            <option value="Prestado">Prestado</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Televisión -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="enseres-card">
+                                            <div class="enseres-title">Televisión</div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="tv-tiene" class="form-label">¿Tiene?</label>
+                                                        <select class="form-select" id="tv-tiene" name="tv_tiene">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="tv-estado" class="form-label">¿Está en buen estado?</label>
+                                                        <select class="form-select" id="tv-estado" name="tv_estado">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mt-2">
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label for="tv-tenencia" class="form-label">Condición de tenencia</label>
+                                                        <select class="form-select" id="tv-tenencia" name="tv_tenencia">
+                                                            <option value="" selected disabled>Seleccione una opción</option>
+                                                            <option value="Propio">Propio</option>
+                                                            <option value="Prestado">Prestado</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Computadora/Tablet -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="enseres-card">
+                                            <div class="enseres-title">Computadora/Tablet</div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="computadora-tiene" class="form-label">¿Tiene?</label>
+                                                        <select class="form-select" id="computadora-tiene" name="computadora_tiene">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="computadora-estado" class="form-label">¿Está en buen estado?</label>
+                                                        <select class="form-select" id="computadora-estado" name="computadora_estado">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mt-2">
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label for="computadora-tenencia" class="form-label">Condición de tenencia</label>
+                                                        <select class="form-select" id="computadora-tenencia" name="computadora_tenencia">
+                                                            <option value="" selected disabled>Seleccione una opción</option>
+                                                            <option value="Propio">Propio</option>
+                                                            <option value="Prestado">Prestado</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Ventilador -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="enseres-card">
+                                            <div class="enseres-title">Ventilador</div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="ventilador-tiene" class="form-label">¿Tiene?</label>
+                                                        <select class="form-select" id="ventilador-tiene" name="ventilador_tiene">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="ventilador-estado" class="form-label">¿Está en buen estado?</label>
+                                                        <select class="form-select" id="ventilador-estado" name="ventilador_estado">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mt-2">
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label for="ventilador-tenencia" class="form-label">Condición de tenencia</label>
+                                                        <select class="form-select" id="ventilador-tenencia" name="ventilador_tenencia">
+                                                            <option value="" selected disabled>Seleccione una opción</option>
+                                                            <option value="Propio">Propio</option>
+                                                            <option value="Prestado">Prestado</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Aire acondicionado -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="enseres-card">
+                                            <div class="enseres-title">Aire acondicionado</div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="aire-tiene" class="form-label">¿Tiene?</label>
+                                                        <select class="form-select" id="aire-tiene" name="aire_tiene">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="aire-estado" class="form-label">¿Está en buen estado?</label>
+                                                        <select class="form-select" id="aire-estado" name="aire_estado">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mt-2">
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label for="aire-tenencia" class="form-label">Condición de tenencia</label>
+                                                        <select class="form-select" id="aire-tenencia" name="aire_tenencia">
+                                                            <option value="" selected disabled>Seleccione una opción</option>
+                                                            <option value="Propio">Propio</option>
+                                                            <option value="Prestado">Prestado</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Utensilios básicos de cocina -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="enseres-card">
+                                            <div class="enseres-title">Utensilios básicos de cocina</div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="utensilios-tiene" class="form-label">¿Tiene?</label>
+                                                        <select class="form-select" id="utensilios-tiene" name="utensilios_tiene">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="utensilios-estado" class="form-label">¿Está en buen estado?</label>
+                                                        <select class="form-select" id="utensilios-estado" name="utensilios_estado">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mt-2">
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label for="utensilios-tenencia" class="form-label">Condición de tenencia</label>
+                                                        <select class="form-select" id="utensilios-tenencia" name="utensilios_tenencia">
+                                                            <option value="" selected disabled>Seleccione una opción</option>
+                                                            <option value="Propio">Propio</option>
+                                                            <option value="Prestado">Prestado</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Cama con colchones -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="enseres-card">
+                                            <div class="enseres-title">Cama con colchones</div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="cama-colchones-tiene" class="form-label">¿Tiene?</label>
+                                                        <select class="form-select" id="cama-colchones-tiene" name="cama_colchones_tiene">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="cama-colchones-estado" class="form-label">¿Está en buen estado?</label>
+                                                        <select class="form-select" id="cama-colchones-estado" name="cama_colchones_estado">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mt-2">
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label for="cama-colchones-tenencia" class="form-label">Condición de tenencia</label>
+                                                        <select class="form-select" id="cama-colchones-tenencia" name="cama_colchones_tenencia">
+                                                            <option value="" selected disabled>Seleccione una opción</option>
+                                                            <option value="Propio">Propio</option>
+                                                            <option value="Prestado">Prestado</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Cama con colchonetas -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="enseres-card">
+                                            <div class="enseres-title">Cama con colchonetas</div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="cama-colchonetas-tiene" class="form-label">¿Tiene?</label>
+                                                        <select class="form-select" id="cama-colchonetas-tiene" name="cama_colchonetas_tiene">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="cama-colchonetas-estado" class="form-label">¿Está en buen estado?</label>
+                                                        <select class="form-select" id="cama-colchonetas-estado" name="cama_colchonetas_estado">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mt-2">
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label for="cama-colchonetas-tenencia" class="form-label">Condición de tenencia</label>
+                                                        <select class="form-select" id="cama-colchonetas-tenencia" name="cama_colchonetas_tenencia">
+                                                            <option value="" selected disabled>Seleccione una opción</option>
+                                                            <option value="Propio">Propio</option>
+                                                            <option value="Prestado">Prestado</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Juego de comedor -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="enseres-card">
+                                            <div class="enseres-title">Juego de comedor</div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="comedor-tiene" class="form-label">¿Tiene?</label>
+                                                        <select class="form-select" id="comedor-tiene" name="comedor_tiene">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="comedor-estado" class="form-label">¿Está en buen estado?</label>
+                                                        <select class="form-select" id="comedor-estado" name="comedor_estado">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mt-2">
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label for="comedor-tenencia" class="form-label">Condición de tenencia</label>
+                                                        <select class="form-select" id="comedor-tenencia" name="comedor_tenencia">
+                                                            <option value="" selected disabled>Seleccione una opción</option>
+                                                            <option value="Propio">Propio</option>
+                                                            <option value="Prestado">Prestado</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Juego de sala -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="enseres-card">
+                                            <div class="enseres-title">Juego de sala</div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="sala-tiene" class="form-label">¿Tiene?</label>
+                                                        <select class="form-select" id="sala-tiene" name="sala_tiene">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="sala-estado" class="form-label">¿Está en buen estado?</label>
+                                                        <select class="form-select" id="sala-estado" name="sala_estado">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mt-2">
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label for="sala-tenencia" class="form-label">Condición de tenencia</label>
+                                                        <select class="form-select" id="sala-tenencia" name="sala_tenencia">
+                                                            <option value="" selected disabled>Seleccione una opción</option>
+                                                            <option value="Propio">Propio</option>
+                                                            <option value="Prestado">Prestado</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Gavetero -->
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="enseres-card">
+                                            <div class="enseres-title">Gavetero</div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="gavetero-tiene" class="form-label">¿Tiene?</label>
+                                                        <select class="form-select" id="gavetero-tiene" name="gavetero_tiene">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="gavetero-estado" class="form-label">¿Está en buen estado?</label>
+                                                        <select class="form-select" id="gavetero-estado" name="gavetero_estado">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mt-2">
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label for="gavetero-tenencia" class="form-label">Condición de tenencia</label>
+                                                        <select class="form-select" id="gavetero-tenencia" name="gavetero_tenencia">
+                                                            <option value="" selected disabled>Seleccione una opción</option>
+                                                            <option value="Propio">Propio</option>
+                                                            <option value="Prestado">Prestado</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Mesa de noche -->
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="enseres-card">
+                                            <div class="enseres-title">Mesa de noche</div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="mesa-noche-tiene" class="form-label">¿Tiene?</label>
+                                                        <select class="form-select" id="mesa-noche-tiene" name="mesa_noche_tiene">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="mesa-noche-estado" class="form-label">¿Está en buen estado?</label>
+                                                        <select class="form-select" id="mesa-noche-estado" name="mesa_noche_estado">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mt-2">
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label for="mesa-noche-tenencia" class="form-label">Condición de tenencia</label>
+                                                        <select class="form-select" id="mesa-noche-tenencia" name="mesa_noche_tenencia">
+                                                            <option value="" selected disabled>Seleccione una opción</option>
+                                                            <option value="Propio">Propio</option>
+                                                            <option value="Prestado">Prestado</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Porche -->
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="enseres-card">
+                                            <div class="enseres-title">Porche</div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="porche-tiene" class="form-label">¿Tiene?</label>
+                                                        <select class="form-select" id="porche-tiene" name="porche_tiene">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="form-group">
+                                                        <label for="porche-estado" class="form-label">¿Está en buen estado?</label>
+                                                        <select class="form-select" id="porche-estado" name="porche_estado">
+                                                            <option value="Si">Sí</option>
+                                                            <option value="No">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mt-2">
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <label for="porche-tenencia" class="form-label">Condición de tenencia</label>
+                                                        <select class="form-select" id="porche-tenencia" name="porche_tenencia">
+                                                            <option value="" selected disabled>Seleccione una opción</option>
+                                                            <option value="Propio">Propio</option>
+                                                            <option value="Prestado">Prestado</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 5: Mejoras -->
+                    <div class="form-section" id="step-5">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="fas fa-hammer me-2"></i> MEJORAS DE VIVIENDA
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-lg-6 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="condiciones-estructurales" class="form-label required-field">¿Como calificaría las condiciones estructurales de su vivienda?</label>
+                                            <select class="form-select" id="condiciones-estructurales" name="condiciones_estructurales" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Favorables">Favorables</option>
+                                                <option value="Medianamente favorables">Medianamente favorables</option>
+                                                <option value="Desfavorables">Desfavorables</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="requiere-mejoras" class="form-label required-field">Requiere mejoras su vivienda</label>
+                                            <select class="form-select" id="requiere-mejoras" name="requiere_mejoras" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Si">Sí</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <br>
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="mejoras-necesarias" class="form-label">¿Qué mejoras necesita su vivienda? Enumérelas en orden de prioridad, desde la más necesaria hasta la menos urgente.</label>
+                                            <textarea class="form-control" id="mejoras-necesarias" name="mejoras_necesarias" rows="5" disabled></textarea>
+                                            <small class="form-text text-muted">Si son más de una separelas con punto y coma ( ; )</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation Buttons -->
+                    <div class="navigation-buttons">
+                        <button type="button" class="btn btn-secondary" id="prev-btn" disabled>
+                            <i class="fas fa-arrow-left me-2"></i> Anterior
+                        </button>
+                        
+                        <div class="buttons-right-group">
+                            <button type="button" class="btn btn-success" id="next-btn">
+                                Siguiente <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                            <button type="button" class="btn btn-success d-none" id="submit-btn">
+                                <i class="fas fa-check me-2"></i> Finalizar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer-container">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+                <p class="mb-0">&copy; 2025 Proyecto San José en Casa. Todos los derechos reservados.</p>
+                <a href="login.php" class="btn btn-outline-light">
+                    <i class="fas fa-user"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript -->
+    <script>
+        $(document).ready(function() {
+
+            let currentStep = 1;
+            const totalSteps = 5;
+            
+            // Update progress bar
+            function updateProgressBar() {
+                const progress = (currentStep / totalSteps) * 100;
+                $('.progress-bar').css('width', progress + '%').attr('aria-valuenow', progress);
+                $('#progress-percentage').text(Math.round(progress) + '%');
+            }
+            
+            // Show current step
+            function showStep(step) {
+                $('.form-section').removeClass('active');
+                $('#step-' + step).addClass('active');
+                
+                $('.wizard-step').removeClass('active');
+                $('.wizard-step[data-step="' + step + '"]').addClass('active');
+                
+                for (let i = 1; i < step; i++) {
+                    $('.wizard-step[data-step="' + i + '"]').addClass('completed');
+                }
+                
+                $('#prev-btn').prop('disabled', step === 1);
+                if (step === totalSteps) {
+                    $('#next-btn').addClass('d-none');
+                    $('#submit-btn').removeClass('d-none');
+                } else {
+                    $('#next-btn').removeClass('d-none');
+                    $('#submit-btn').addClass('d-none');
+                }
+                
+                updateProgressBar();
+                
+                $('html, body').animate({
+                    scrollTop: $('.wizard-container').offset().top - 20
+                }, 300);
+            }
+            
+            // Modifica la función validateStep existente
+            function validateStep(step) {
+                let isValid = true;
+                const currentFormSection = $('#step-' + step);
+                
+                currentFormSection.find('input[required], select[required], textarea[required]').each(function() {
+                    if ($(this).attr('type') === 'radio') {
+                        const radioName = $(this).attr('name');
+                        if (!$(`input[name="${radioName}"]:checked`).val()) {
+                            isValid = false;
+                            $(this).addClass('is-invalid');
+                        } else {
+                            $(`input[name="${radioName}"]`).removeClass('is-invalid');
+                        }
+                    } else if (!$(this).val()) {
+                        isValid = false;
+                        $(this).addClass('is-invalid');
+                    } else {
+                        $(this).removeClass('is-invalid');
+                    }
+                });
+                
+                // Validación específica para los campos de condición de tenencia en el paso 4
+                if (step === 4) {
+                    if (!validateCondicionTenencia()) {
+                        isValid = false;
+                        showToast('Por favor, complete todos los campos de condición de tenencia para los enseres que posee.', 'warning');
+                    }
+                }
+                
+                return isValid;
+            }
+
+
+            
+            // Función SweetAlert2 para notificaciones
+            function showToast(message, type = 'info') {
+                const Toast = Swal.mixin({
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    timerProgressBar: true,
+                    didOpen: (toast) => {
+                        toast.addEventListener('mouseenter', Swal.stopTimer)
+                        toast.addEventListener('mouseleave', Swal.resumeTimer)
+                    }
+                });
+
+                let icon = 'info';
+                switch(type) {
+                    case 'success': icon = 'success'; break;
+                    case 'error': icon = 'error'; break;
+                    case 'warning': icon = 'warning'; break;
+                }
+
+                Toast.fire({
+                    icon: icon,
+                    title: message
+                });
+            }
+            
+            // Manejador para el campo de tenencia de vivienda
+            $('#tenencia-vivienda').change(function() {
+                if ($(this).val() !== 'Propia') {
+                    $('#dispones-terreno').prop('disabled', false);
+                } else {
+                    $('#dispones-terreno').prop('disabled', true).val('');
+                }
+            });
+            
+            // Manejadores para los campos de materiales
+            $('#material-paredes').change(function() {
+                if ($(this).val() === 'Otro') {
+                    $('#otro-material-paredes').prop('disabled', false);
+                } else {
+                    $('#otro-material-paredes').prop('disabled', true).val('');
+                }
+            });
+            
+            $('#material-pisos').change(function() {
+                if ($(this).val() === 'Otro') {
+                    $('#otro-material-pisos').prop('disabled', false);
+                } else {
+                    $('#otro-material-pisos').prop('disabled', true).val('');
+                }
+            });
+            
+            $('#material-techo').change(function() {
+                if ($(this).val() === 'Otro') {
+                    $('#otro-material-techo').prop('disabled', false);
+                } else {
+                    $('#otro-material-techo').prop('disabled', true).val('');
+                }
+            });
+            
+            // Manejador para el campo de servicios
+            $('#servicio-otro').change(function() {
+                if ($(this).prop('checked')) {
+                    $('#otro-servicio').prop('disabled', false);
+                } else {
+                    $('#otro-servicio').prop('disabled', true).val('');
+                }
+            });
+            
+            // Manejador para el campo de requiere mejoras
+            $('#requiere-mejoras').change(function() {
+                if ($(this).val() === 'Si') {
+                    $('#mejoras-necesarias').prop('disabled', false);
+                } else {
+                    $('#mejoras-necesarias').prop('disabled', true).val('');
+                }
+            });
+            
+            // Next button click
+            $('#next-btn').click(function() {
+                if (validateStep(currentStep)) {
+                    if (currentStep < totalSteps) {
+                        currentStep++;
+                        showStep(currentStep);
+                    }
+                } else {
+                    showToast('Por favor, complete todos los campos obligatorios antes de continuar.', 'warning');
+                    
+                    if ($(window).width() <= 768) {
+                        const firstInvalid = $('.is-invalid').first();
+                        if (firstInvalid.length) {
+                            $('html, body').animate({
+                                scrollTop: firstInvalid.offset().top - 100
+                            }, 300);
+                        }
+                    }
+                }
+            });
+            
+            // Previous button click
+            $('#prev-btn').click(function() {
+                if (currentStep > 1) {
+                    currentStep--;
+                    showStep(currentStep);
+                }
+            });
+            
+            // Submit button click
+             $('#submit-btn').click(function() {
+                if (validateStep(currentStep)) {
+                    Swal.fire({
+                        title: '¿Está seguro?',
+                        text: '¿Desea finalizar el formulario?',
+                        icon: 'question',
+                        showCancelButton: true,
+                        confirmButtonColor: '#2d8659',
+                        cancelButtonColor: '#6c757d',
+                        confirmButtonText: 'Sí, finalizar',
+                        cancelButtonText: 'Cancelar'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            // Enviar el formulario mediante AJAX
+                            $.ajax({
+                                url: 'procesar_formulario_vivienda.php',
+                                type: 'POST',
+                                data: $('#sanjose-form').serialize(),
+                                dataType: 'json',
+                                success: function(response) {
+                                    if (response.status === 'success') {
+                                        showToast('Formulario enviado correctamente', 'success');
+                                        setTimeout(function() {
+                                            window.location.href = 'notif_gracias.html';
+                                        }, 2000);
+                                    } else {
+                                        showToast('Error al enviar el formulario: ' + response.message, 'error');
+                                    }
+                                },
+                                error: function() {
+                                    showToast('Error al procesar el formulario. Inténtelo de nuevo.', 'error');
+                                }
+                            });
+                        }
+                    });
+                } else {
+                    showToast('Por favor, complete todos los campos obligatorios antes de continuar.', 'warning');
+                    
+                    if ($(window).width() <= 768) {
+                        const firstInvalid = $('.is-invalid').first();
+                        if (firstInvalid.length) {
+                            $('html, body').animate({
+                                scrollTop: firstInvalid.offset().top - 100
+                            }, 300);
+                        }
+                    }
+                }
+            });
+
+             // Manejadores para los campos de enseres (NUEVA VERSIÓN)
+              $('[id$="-tiene"]').change(function() {
+                 const enserName = $(this).attr('id').replace('-tiene', '');
+                 const tieneValor = $(this).val();
+                 
+                 if (tieneValor === 'No') {
+                     // Deshabilitar los otros campos de este enser
+                     $('#' + enserName + '-estado').prop('disabled', true).val('');
+                     $('#' + enserName + '-tenencia').prop('disabled', true).val('');
+                 } else {
+                     // Habilitar los otros campos de este enser
+                     $('#' + enserName + '-estado').prop('disabled', false);
+                     $('#' + enserName + '-tenencia').prop('disabled', false);
+                 }
+             });
+
+             // Inicializar el estado de los campos de enseres al cargar la página (NUEVA VERSIÓN)
+              $('[id$="-tiene"]').each(function() {
+                 const enserName = $(this).attr('id').replace('-tiene', '');
+                 const tieneValor = $(this).val();
+                 
+                 if (tieneValor === 'No') {
+                     $('#' + enserName + '-estado').prop('disabled', true);
+                     $('#' + enserName + '-tenencia').prop('disabled', true);
+                 }
+             });
+
+             // Función para validar los campos de condición de tenencia
+             function validateCondicionTenencia() {
+                 let isValid = true;
+                 const tenenciaFields = $('[id$="-tenencia"]');
+                 
+                 tenenciaFields.each(function() {
+                     const enserName = $(this).attr('id').replace('-tenencia', '');
+                     const tieneValor = $('#' + enserName + '-tiene').val();
+                     
+                     // Si el usuario tiene el enser, debe seleccionar una condición de tenencia
+                     if (tieneValor === 'Si' && !$(this).val()) {
+                         isValid = false;
+                         $(this).addClass('is-invalid');
+                     } else {
+                         $(this).removeClass('is-invalid');
+                     }
+                 });
+                 
+                 return isValid;
+             } 
+
+             // Función para mostrar mensaje de error específico para condición de tenencia
+             function showTenenciaError(enserName) {
+                 const enserDisplayName = $('#' + enserName + '-tenencia').closest('.enseres-card').find('.enseres-title').text();
+                 showToast(`Por favor, seleccione una condición de tenencia para ${enserDisplayName}.`, 'warning');
+             }
+            
+            // Initialize form
+            showStep(currentStep);
+        });
+    </script>
+</body>
+</html>

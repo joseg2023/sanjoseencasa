@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gracias - Proyecto San José en Casa</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --verde-oscuro: #1e5e3e;
+            --verde-medio: #2d8659;
+            --verde-claro: #4caf50;
+            --verde-muy-claro: #e8f5e9;
+            --verde-fondo: #f1f8e9;
+        }
+        
+        body {
+            background-color: var(--verde-fondo);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header-container, .footer-container {
+            background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .logo-container {
+            text-align: center;
+        }
+        
+        .logo-container i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .main-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+        }
+        
+        .thank-you-card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 40px;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        .thank-you-icon {
+            font-size: 4rem;
+            color: var(--verde-medio);
+            margin-bottom: 20px;
+        }
+        
+        .thank-you-title {
+            color: var(--verde-oscuro);
+            margin-bottom: 20px;
+        }
+        
+        .thank-you-message {
+            color: #555;
+            margin-bottom: 30px;
+        }
+        
+        .btn-home {
+            background-color: var(--verde-medio);
+            border-color: var(--verde-medio);
+            padding: 10px 30px;
+            font-weight: bold;
+        }
+        
+        .btn-home:hover {
+            background-color: var(--verde-oscuro);
+            border-color: var(--verde-oscuro);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header-container">
+        <div class="container-fluid">
+            <div class="logo-container">
+                <i class="fas fa-leaf"></i>
+                <h1>PROYECTO SAN JOSÉ EN CASA</h1>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="container">
+            <div class="thank-you-card">
+                <div class="thank-you-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2 class="thank-you-title">¡Gracias por completar el formulario!</h2>
+                <p class="thank-you-message">
+                    Su información ha sido registrada exitosamente. Agradecemos su participación en el Proyecto San José en Casa. Su contribución es fundamental para mejorar las condiciones de vida de nuestra comunidad.
+                </p>
+                <a href="dse.html" class="btn btn-primary btn-home">
+                    <i class="fas fa-edit me-2"></i> Realizar otro registro
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer-container">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+                <p class="mb-0">&copy; 2025 Proyecto San José en Casa. Todos los derechos reservados.</p>
+                <a href="login.php" class="btn btn-outline-light">
+                    <i class="fas fa-user"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

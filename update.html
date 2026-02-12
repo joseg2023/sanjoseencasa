@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualizar Nivel Educativo y Capacitación</title>
+    <!-- SweetAlert2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --border-radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 30px;
+            text-align: center;
+        }
+
+        .header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .form-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-color);
+            font-size: 0.95rem;
+        }
+
+        .required-field::after {
+            content: " *";
+            color: #e74c3c;
+        }
+
+        .form-control, .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: #fff;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--accent-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .form-control:disabled {
+            background-color: #e9ecef;
+            cursor: not-allowed;
+            color: #6c757d;
+            border-color: #ced4da;
+        }
+
+        .help-text {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.85rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-primary:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+
+        .btn-reset {
+            background-color: #95a5a6;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background-color: #7f8c8d;
+        }
+
+        .hidden { display: none; }
+
+        @media (max-width: 480px) {
+            .container { border-radius: 0; height: 100vh; display: flex; flex-direction: column; }
+            .form-body { flex: 1; overflow-y: auto; }
+            .header { flex-shrink: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <h2>Actualización de Datos</h2>
+            <p>Formulario Principal - Educación y Capacitación</p>
+        </header>
+
+        <div class="form-body">
+            <form id="updateForm">
+                
+                <!-- Input Cédula -->
+                <div class="form-group">
+                    <label for="cedula" class="form-label required-field">Cédula de Identidad</label>
+                    <input type="text" 
+                           class="form-control" 
+                           id="cedula" 
+                           name="cedula" 
+                           placeholder="Ej: 00000000" 
+                           autocomplete="off"
+                           required>
+                </div>
+
+                <!-- Input Nombre (Disabled) -->
+                <div class="form-group">
+                    <label for="nombre_completo" class="form-label">Nombre Completo</label>
+                    <input type="text" 
+                           class="form-control" 
+                           id="nombre_completo" 
+                           name="nombre_completo" 
+                           placeholder="Escriba la cédula para buscar..." 
+                           disabled
+                           required>
+                </div>
+
+                <!-- Select Nivel Educativo -->
+                <div class="form-group">
+                    <label for="escolaridad-familiar" class="form-label required-field">Nivel Educativo</label>
+                    <select class="form-select" id="escolaridad-familiar" name="nivel_educativo" required disabled>
+                        <option value="" selected disabled>Seleccione una opción</option>
+                        <option value="Educación inicial / preescolar">Educación inicial / preescolar</option>
+                        <option value="Primaria completa">Primaria completa</option>
+                        <option value="Primaria incompleta">Primaria incompleta</option>
+                        <option value="Secundaria completa">Secundaria completa</option>
+                        <option value="Secundaria incompleta">Secundaria incompleta</option>
+                        <!-- Nuevas opciones añadidas -->
+                        <option value="Técnico medio completo">Técnico medio completo</option>
+                        <option value="Técnico medio incompleto">Técnico medio incompleto</option>
+                        <option value="Técnico superior universitario completo">Técnico superior universitario completo</option>
+                        <option value="Técnico superior universitario incompleto">Técnico superior universitario incompleto</option>
+                        <option value="Universitario completo">Universitario completo</option>
+                        <option value="Universitario incompleto">Universitario incompleto</option>
+                        <option value="Postgrado (especialización, maestría, doctorado)">Postgrado (especialización, maestría, doctorado)</option>
+                        <option value="Aun no tiene edad para estudiar">Aun no tiene edad para estudiar</option>
+                        <option value="No ha estudiado">No ha estudiado</option>
+                    </select>
+                </div>
+
+                <!-- Input Cursos Realizados -->
+                <div class="form-group">
+                    <label for="capacitacion_contiua" class="form-label">Cursos Realizados / Capacitación Continua</label>
+                    <textarea class="form-control" 
+                              id="capacitacion_contiua" 
+                              name="capacitacion_contiua" 
+                              rows="3" 
+                              placeholder="Ej: Manejo de sistemas, Primeros auxilios..." 
+                              disabled></textarea>
+                    <span class="help-text">
+                        💡 <strong>Sugerencia:</strong> Si es más de un curso, sepáralos por una coma (,).
+                    </span>
+                </div>
+
+                <!-- Botones -->
+                <div class="btn-container">
+                    <button type="button" class="btn btn-reset" id="btnReset">Limpiar</button>
+                    <button type="submit" class="btn btn-primary" id="btnSubmit" disabled>Actualizar Información</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cedulaInput = document.getElementById('cedula');
+            const nombreInput = document.getElementById('nombre_completo');
+            const form = document.getElementById('updateForm');
+            const btnReset = document.getElementById('btnReset');
+            const btnSubmit = document.getElementById('btnSubmit');
+            
+            // Elementos a deshabilitar/habilitar según búsqueda
+            const inputsToDisable = [
+                document.getElementById('escolaridad-familiar'),
+                document.getElementById('capacitacion_contiua')
+            ];
+
+            // 1. Lógica de búsqueda al salir del campo cédula
+            cedulaInput.addEventListener('blur', () => {
+                const cedulaValue = cedulaInput.value.trim();
+
+                if (cedulaValue === "") {
+                    resetForm(false); // Reinicia pero no limpia el mensaje
+                    return;
+                }
+
+                // Mostrar carga visualmente
+                cedulaInput.disabled = true;
+
+                fetch(`buscar_usuario.php?cedula=${encodeURIComponent(cedulaValue)}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        
+                        // --- NUEVA VALIDACIÓN: Error de conexión a BD ---
+                        if (data.status === 'error_db') {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error de Base de Datos',
+                                text: data.message,
+                                confirmButtonColor: '#2c3e50'
+                            });
+                            cedulaInput.disabled = false;
+                            return;
+                        }
+                        // -------------------------------------------------
+
+                        if (data.status === 'success') {
+                            nombreInput.value = data.nombre;
+                            
+                            // Habilitar campos
+                            inputsToDisable.forEach(input => input.disabled = false);
+                            btnSubmit.disabled = false;
+                            
+                            // Pequeño destello verde para indicar éxito
+                            nombreInput.style.backgroundColor = "#d4edda";
+                        } else {
+                            // Error: No encontrado u otro error
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Usuario no encontrado',
+                                text: data.message || 'La cédula no existe en los registros.',
+                                confirmButtonColor: '#2c3e50'
+                            });
+                            resetForm(false); // Limpiar nombre y deshabilitar botones
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error de conexión',
+                            text: 'No se pudo conectar con el servidor. Verifica que PHP funcione.',
+                        });
+                    })
+                    .finally(() => {
+                        cedulaInput.disabled = false;
+                        // Quitar color de fondo después de un momento
+                        setTimeout(() => nombreInput.style.backgroundColor = "", 1000);
+                    });
+            });
+
+            // 2. Manejo del envío del formulario (Actualización)
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // Validación extra
+                if (nombreInput.value === "") {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Atención',
+                        text: 'Debe buscar y validar la cédula primero.'
+                    });
+                    return;
+                }
+
+                // Preparar datos
+                const formData = new FormData(form);
+
+                // Mostrar SweetAlert de carga
+                Swal.fire({
+                    title: 'Actualizando...',
+                    text: 'Por favor espere un momento.',
+                    allowOutsideClick: false,
+                    didOpen: () => {
+                        Swal.showLoading();
+                    }
+                });
+
+                fetch('actualizar.php', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        Swal.fire({
+                            icon: 'success',
+                            title: '¡Actualizado!',
+                            text: data.message,
+                            confirmButtonColor: '#27ae60'
+                        }).then(() => {
+                            form.reset(); // Limpiar formulario tras éxito
+                            resetForm(true);
+                        });
+                    } else if (data.status === 'warning') {
+                        Swal.fire({
+                            icon: 'info',
+                            title: 'Sin cambios',
+                            text: data.message,
+                            confirmButtonColor: '#3498db'
+                        });
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error al actualizar',
+                            text: data.message,
+                            confirmButtonColor: '#e74c3c'
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error del Sistema',
+                        text: 'Ocurrió un error inesperado al intentar guardar.',
+                    });
+                });
+            });
+
+            // Función auxiliar para limpiar/establecer estado inicial
+            function resetForm(fullReset) {
+                nombreInput.value = "";
+                inputsToDisable.forEach(input => {
+                    input.disabled = true;
+                    input.value = "";
+                });
+                btnSubmit.disabled = true;
+                if(fullReset) {
+                    cedulaInput.value = "";
+                }
+            }
+
+            // Botón limpiar
+            btnReset.addEventListener('click', () => {
+                form.reset();
+                resetForm(true);
+                // Toast pequeño solo informativo
+                const Toast = Swal.mixin({
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 3000
+                });
+                Toast.fire({
+                    icon: 'info',
+                    title: 'Formulario limpiado'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

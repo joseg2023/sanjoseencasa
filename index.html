@@ -1,0 +1,2239 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario San José en Casa</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Form Wizard CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/form-wizard/1.0.0/css/form-wizard.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="estilos.css">
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        /* Colores en tonalidades de verde */
+        :root {
+            --verde-oscuro: #1e5e3e;
+            --verde-medio: #2d8659;
+            --verde-claro: #4caf50;
+            --verde-muy-claro: #e8f5e9;
+            --verde-fondo: #f1f8e9;
+        }
+        
+        body {
+            background-color: var(--verde-fondo);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .familiar-container {
+            border: 1px solid var(--verde-medio);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: var(--verde-muy-claro);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .familiar-header {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--verde-oscuro);
+            font-size: 1.1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .required-field::after {
+            content: " *";
+            color: #d32f2f;
+        }
+        
+        .info-box {
+            background-color: var(--verde-muy-claro);
+            border-left: 4px solid var(--verde-medio);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .wizard-container {
+            width: 100%;
+            margin: 0;
+            padding: 15px;
+        }
+        
+        .wizard-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+            flex-wrap: wrap;
+        }
+        
+        .wizard-step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+            min-width: 100px;
+            margin-bottom: 10px;
+        }
+        
+        .wizard-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 25px;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background-color: #ddd;
+            z-index: 1;
+        }
+        
+        .wizard-step.completed:not(:last-child)::after {
+            background-color: var(--verde-medio);
+        }
+        
+        .step-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+        
+        .wizard-step.active .step-icon {
+            background-color: var(--verde-medio);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .wizard-step.completed .step-icon {
+            background-color: var(--verde-medio);
+            color: white;
+        }
+        
+        .wizard-step .step-title {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .wizard-step.active .step-title {
+            color: var(--verde-oscuro);
+            font-weight: bold;
+        }
+        
+        .wizard-step.completed .step-title {
+            color: var(--verde-medio);
+        }
+        
+        .form-section {
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+        }
+        
+       
+       .navigation-buttons {
+           display: flex;
+           justify-content: space-between;
+           align-items: center;
+           margin-top: 30px;
+           gap: 10px;
+       }
+
+       .buttons-right-group {
+           display: flex;
+           gap: 10px;
+       }
+
+       .navigation-buttons .btn {
+           flex: 0 0 auto;
+           width: auto;
+       }            
+        .preview-container {
+            display: none;
+        }
+        
+        .preview-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid var(--verde-medio);
+            border-radius: 8px;
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .preview-title {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--verde-oscuro);
+            border-bottom: 2px solid var(--verde-claro);
+            padding-bottom: 5px;
+        }
+        
+        .preview-item {
+            margin-bottom: 10px;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .preview-label {
+            font-weight: bold;
+            min-width: 200px;
+            color: var(--verde-oscuro);
+        }
+        
+        .header-container, .footer-container {
+            background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .logo-container {
+            text-align: center;
+        }
+        
+        .logo-container i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .main-container {
+            padding: 20px 0;
+            min-height: calc(100vh - 200px);
+        }
+        
+        .card {
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: none;
+            border-radius: 8px;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--verde-medio), var(--verde-claro));
+            color: white;
+            font-weight: bold;
+            border-radius: 8px 8px 0 0 !important;
+        }
+        
+        .progress-container {
+            margin-bottom: 30px;
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .progress {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, var(--verde-medio), var(--verde-claro));
+            transition: width 0.5s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--verde-medio);
+            border-color: var(--verde-medio);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--verde-oscuro);
+            border-color: var(--verde-oscuro);
+        }
+        
+        .btn-success {
+            background-color: var(--verde-claro);
+            border-color: var(--verde-claro);
+        }
+        
+        .btn-success:hover {
+            background-color: var(--verde-medio);
+            border-color: var(--verde-medio);
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--verde-claro);
+            box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--verde-medio);
+            border-color: var(--verde-medio);
+        }
+        
+        .familiares-title {
+            background: linear-gradient(135deg, var(--verde-muy-claro), var(--verde-fondo));
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            color: var(--verde-oscuro);
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: 1px dashed var(--verde-medio);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .checkbox-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            /* Ocultar completamente el wizard-header en móviles */
+            .wizard-header {
+                display: none;
+            }
+            
+            /* Ajustar el espaciado superior del contenedor principal */
+            .main-container {
+                padding-top: 10px;
+            }
+            
+            .checkbox-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+            }
+            
+            .navigation-buttons button {
+                width: 100%;
+            }
+
+            .navigation-buttons .btn {
+                flex: 0 0 auto;
+                width: auto;
+            }
+            
+            .preview-item {
+                flex-direction: column;
+            }
+            
+            .preview-label {
+                min-width: auto;
+                margin-bottom: 5px;
+            }
+            
+            .wizard-container {
+                padding: 10px;
+            }
+            
+            .card-body {
+                padding: 15px;
+            }
+            
+            .familiar-container {
+                padding: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-container h1 {
+                font-size: 1.5rem;
+            }
+            
+            .step-icon {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .wizard-step .step-title {
+                font-size: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header-container">
+        <div class="container-fluid">
+            <div class="logo-container">
+                <i class="fas fa-leaf"></i>
+                <h1>PROYECTO SAN JOSÉ EN CASA</h1>
+                <p class="lead">Formulario de Registro</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="container-fluid">
+            <!-- Wizard Container -->
+            <div class="wizard-container">
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Progreso del formulario</span>
+                        <span id="progress-percentage">0%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                
+                <!-- Wizard Header -->
+                <div class="wizard-header">
+                    <div class="wizard-step active" data-step="1">
+                        <div class="step-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="step-title">Datos Personales</div>
+                    </div>
+                    <div class="wizard-step" data-step="2">
+                        <div class="step-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="step-title">Datos Laborales</div>
+                    </div>
+                    <div class="wizard-step" data-step="3">
+                        <div class="step-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="step-title">Familia</div>
+                    </div>
+                    <div class="wizard-step" data-step="4">
+                        <div class="step-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <div class="step-title">Salud</div>
+                    </div>
+                    <div class="wizard-step" data-step="5">
+                        <div class="step-icon">
+                            <i class="fas fa-smile"></i>
+                        </div>
+                        <div class="step-title">Vida Socioafectiva</div>
+                    </div>
+                    <div class="wizard-step" data-step="6">
+                        <div class="step-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="step-title">Comunidad</div>
+                    </div>
+                    <div class="wizard-step" data-step="7">
+                        <div class="step-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <div class="step-title">San José en Casa</div>
+                    </div>
+                    <div class="wizard-step" data-step="8">
+                        <div class="step-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="step-title">Finalizar</div>
+                    </div>
+                </div>
+                
+                <!-- Form -->
+                <form id="sanjose-form">
+                    <!-- Step 1: Datos Personales -->
+                    <div class="form-section active" id="step-1">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="fas fa-user me-2"></i> Datos Personales
+                            </div>
+                            <div class="card-body">
+                                <div class="info-box">
+                                    <i class="fas fa-info-circle me-2"></i> Por favor, lea cuidadosamente cada pregunta. Las preguntas marcadas con asteriscos (*) son obligatorias.
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="nombre-completo" class="form-label required-field">¿Cuál es tu nombre completo?</label>
+                                            <input type="text" class="form-control" id="nombre-completo" name="nombre_completo" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="cedula" class="form-label required-field">Escribe tu número de cédula de identidad</label>
+                                            <input type="text" class="form-control" id="cedula" name="cedula" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="genero" class="form-label required-field">Selecciona tu género</label>
+                                            <select class="form-select" id="genero" name="genero" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Femenino">Femenino</option>
+                                                <option value="Masculino">Masculino</option>
+                                                <option value="otro">Otro</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="edad" class="form-label required-field">Escribe tu edad</label>
+                                            <input type="number" class="form-control" id="edad" name="edad" min="18" max="100" required>
+                                            <small class="form-text text-muted">Ingresa solo números</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="estado-civil" class="form-label required-field">Selecciona tu estado civil</label>
+                                            <select class="form-select" id="estado-civil" name="estado-civil" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Soltero/a">Soltero/a</option>
+                                                <option value="Casado/a">Casado/a</option>
+                                                <option value="Union de hecho">Unión de hecho</option>
+                                                <option value="Divorciado/a">Divorciado/a</option>
+                                                <option value="Viudo/a">Viudo/a</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="telefono" class="form-label required-field">Escribe tu número de teléfono</label>
+                                            <input type="tel" class="form-control" id="telefono" name="telefono" required>
+                                            <small class="form-text text-muted">Ingresa solo números</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="municipio" class="form-label required-field">Escribe el municipio en el que vives</label>
+                                            <input type="text" class="form-control" id="municipio" name="municipio" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="comunidad" class="form-label required-field">Escribe el nombre de la comunidad donde vives</label>
+                                            <input type="text" class="form-control" id="comunidad" name="comunidad" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="sector" class="form-label required-field">Escribe el sector / vereda / calle en la que vives</label>
+                                            <input type="text" class="form-control" id="sector" name="sector" required>
+                                            <small class="form-text text-muted">Se puede complementar con algún punto de referencia</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Selecciona las redes sociales que utilizas</label><br>
+                                    <small class="form-text text-muted">Puedes seleccionar más de una</small>
+                                    <div class="checkbox-grid mt-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="whatsapp" name="redes-sociales[]" value="Whatsapp">
+                                            <label class="form-check-label" for="whatsapp">
+                                                <i class="fab fa-whatsapp me-1"></i> WhatsApp
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="instagram" name="redes-sociales[]" value="Instagram">
+                                            <label class="form-check-label" for="instagram">
+                                                <i class="fab fa-instagram me-1"></i> Instagram
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="facebook" name="redes-sociales[]" value="Facebook">
+                                            <label class="form-check-label" for="facebook">
+                                                <i class="fab fa-facebook me-1"></i> Facebook
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="telegram" name="redes-sociales[]" value="Telegram">
+                                            <label class="form-check-label" for="telegram">
+                                                <i class="fab fa-telegram me-1"></i> Telegram
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="tiktok" name="redes-sociales[]" value="Tiktok">
+                                            <label class="form-check-label" for="tiktok">
+                                                <i class="fab fa-tiktok me-1"></i> Tiktok
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="ninguna" name="redes-sociales[]" value="Ninguna">
+                                            <label class="form-check-label" for="ninguna">
+                                                <i class="fas fa-times-circle me-1"></i> Ninguna
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Datos Laborales -->
+                    <div class="form-section" id="step-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="fas fa-briefcase me-2"></i> Datos Laborales
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="cargo" class="form-label required-field">¿Qué cargo desempeñas en el trabajo?</label>
+                                            <input type="text" class="form-control" id="cargo" name="cargo" required>
+                                            <small class="form-text text-muted">Escribe el cargo o puesto de trabajo</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="fecha-ingreso" class="form-label required-field">Fecha de ingreso</label>
+                                            <input type="date" class="form-control" id="fecha-ingreso" name="fecha-ingreso" required>
+                                            <small class="form-text text-muted">Escribe la fecha en la que ingresaste a trabajar</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="tipo-contrato" class="form-label required-field">Seleccione el tipo de contrato</label>
+                                            <select class="form-select" id="tipo-contrato" name="tipo-contrato" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Fijo">Fijo</option>
+                                                <option value="Temporal">Temporal</option>
+                                                <option value="Por servicio">Por servicio</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="unidad-organizativa" class="form-label required-field">Seleccione la unidad organizativa</label>
+                                            <select class="form-select" id="unidad-organizativa" name="unidad-organizativa" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Cacao San José">Cacao San José</option>
+                                                <option value="Hacienda San José">Hacienda San José</option>
+                                                <option value="Fundacion San José">Fundación San José</option>
+                                                <option value="Agropecuaria Santa Ana">Agropecuaria Santa Ana</option>
+                                                <option value="Biofabrica">Biofábrica</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="jornada-laboral" class="form-label required-field">Seleccione la jornada laboral que desempeñas</label>
+                                            <select class="form-select" id="jornada-laboral" name="jornada-laboral" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Tiempo completo">Tiempo completo</option>
+                                                <option value="Medio tiempo">Medio tiempo</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="salario" class="form-label required-field">¿Cuál es tu salario o ingreso?</label>
+                                            <input type="number" class="form-control" id="salario" name="salario" step="0.01" min="0" required>
+                                            <small class="form-text text-muted">Ingrese el monto en divisas ($)</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="periodicidad-pago" class="form-label required-field">Seleccione la periodicidad del pago</label>
+                                            <select class="form-select" id="periodicidad-pago" name="periodicidad-pago" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Semanal">Semanal</option>
+                                                <option value="Quincenal">Quincenal</option>
+                                                <option value="Mensual">Mensual</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Seleccione la o las condiciones especiales</label><br>
+                                    <small class="form-text text-muted">Puedes seleccionar más de una</small>
+                                    <div class="checkbox-grid mt-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="beneficios" name="condiciones-especiales[]" value="Beneficios">
+                                            <label class="form-check-label" for="beneficios">
+                                                Beneficios
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="bonificaciones" name="condiciones-especiales[]" value="Bonificaciones">
+                                            <label class="form-check-label" for="bonificaciones">
+                                                Bonificaciones
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="asignaciones" name="condiciones-especiales[]" value="Asignaciones">
+                                            <label class="form-check-label" for="asignaciones">
+                                                Asignaciones
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="no-sabe" name="condiciones-especiales[]" value="No se">
+                                            <label class="form-check-label" for="no-sabe">
+                                                No sabe
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="ninguno" name="condiciones-especiales[]" value="Ninguno">
+                                            <label class="form-check-label" for="ninguno">
+                                                Ninguno
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Composición Familiar -->
+                    <div class="form-section" id="step-3">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="fas fa-home me-2"></i> Composición Familiar
+                            </div>
+                            <div class="card-body">
+                                <div class="info-box">
+                                    <i class="fas fa-info-circle me-2"></i> Por favor, lea cuidadosamente cada pregunta. Las preguntas marcadas con asteriscos (*) son obligatorias.
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-lg-6 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="cantidad-personas" class="form-label required-field">Cantidad de personas que conforman el hogar</label>
+                                            <input type="number" class="form-control" id="cantidad-personas" name="cantidad-personas" min="1" required>
+                                            <small class="form-text text-muted">Que viven permanentemente en casa</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="cantidad-aportan" class="form-label required-field">Cantidad de personas que aportan económicamente al hogar</label>
+                                            <input type="number" class="form-control" id="cantidad-aportan" name="cantidad-aportan" min="0" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="ocupacion-aportan" class="form-label required-field">Ocupación de la o las personas que aportan al ingreso familiar</label>
+                                            <input type="text" class="form-control" id="ocupacion-aportan" name="ocupacion-aportan" required>
+                                            <small class="form-text text-muted">Si es más de una persona separalos con punto y coma ( ; )</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="ingreso-mensual-familiar" class="form-label required-field">Ingreso mensual familiar</label>
+                                            <input type="number" class="form-control" id="ingreso-mensual-familiar" name="ingreso-mensual-familiar" step="0.01" min="0"Vista previa generada correctamente. Revise la información antes de generar el PDF. required>
+                                            <small class="form-text text-muted">Ingrese el monto en divisas</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="necesidad-mas-inmediata" class="form-label required-field">¿Cuál es tu necesidad más inmediata a nivel familiar?</label>
+                                            <input type="text" class="form-control" id="necesidad-mas-inmediata" name="necesidad-mas-inmediata"  required>
+                                            <small class="form-text text-muted">Ingrese el monto en divisas</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Título para la sección de familiares -->
+                                <div class="familiares-title">
+                                    <i class="fas fa-users me-2"></i>
+                                    Información de sus familiares.
+                                </div>
+                                
+                                <!-- Contenedor para los familiares dinámicos -->
+                                <div id="familiares-container">
+                                    <!-- Los campos de los familiares se generarán dinámicamente aquí -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4: Salud -->
+                    <div class="form-section" id="step-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="fas fa-heartbeat me-2"></i> Salud
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="estado-salud" class="form-label required-field">Describe tu estado general de salud</label>
+                                            <input type="text" class="form-control" id="estado-salud" name="estado-salud" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="enfermedad-cronica" class="form-label required-field">¿Padeces de alguna enfermedad crónica?</label>
+                                            <select class="form-select" id="enfermedad-cronica" name="enfermedad-cronica" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Si">Sí</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="descripcion-enfermedad" class="form-label">Describa la enfermedad crónica</label>
+                                            <input type="text" class="form-control" id="descripcion-enfermedad" name="descripcion-enfermedad">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="acceso-salud" class="form-label required-field">¿Tienes acceso a servicios de salud?</label>
+                                            <select class="form-select" id="acceso-salud" name="acceso-salud" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Si">Sí</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="discapacidad" class="form-label required-field">¿Usted o algún miembro de la familia posee alguna discapacidad?</label>
+                                            <select class="form-select" id="discapacidad" name="discapacidad" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Si">Sí</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="descripcion-discapacidad" class="form-label">Describa la discapacidad</label>
+                                            <input type="text" class="form-control" id="descripcion-discapacidad" name="descripcion-discapacidad">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Seleccione los antecedentes médicos en su familia</label><br>
+                                    <small class="form-text text-muted">Puedes seleccionar más de 1 opción</small>
+                                    <div class="checkbox-grid mt-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="alcohol" name="antecedentes-medicos[]" value="Consumo excesivo de alcohol">
+                                            <label class="form-check-label" for="alcohol">
+                                                Consumo excesivo de alcohol
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="drogas" name="antecedentes-medicos[]" value="Consumo de drogas">
+                                            <label class="form-check-label" for="drogas">
+                                                Consumo de drogas
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="cancer" name="antecedentes-medicos[]" value="Cáncer">
+                                            <label class="form-check-label" for="cancer">
+                                                Cáncer
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="diabetes" name="antecedentes-medicos[]" value="Diabetes">
+                                            <label class="form-check-label" for="diabetes">
+                                                Diabetes
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="cardiacos" name="antecedentes-medicos[]" value="Problemas cardíacos">
+                                            <label class="form-check-label" for="cardiacos">
+                                                Problemas cardíacos
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="hipertension" name="antecedentes-medicos[]" value="Hipertensión arterial">
+                                            <label class="form-check-label" for="hipertension">
+                                                Hipertensión arterial
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="depresion" name="antecedentes-medicos[]" value="Depresión">
+                                            <label class="form-check-label" for="depresion">
+                                                Depresión
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="ansiedad" name="antecedentes-medicos[]" value="Ansiedad">
+                                            <label class="form-check-label" for="ansiedad">
+                                                Ansiedad
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="respiratorias" name="antecedentes-medicos[]" value="Enfermedades respiratorias">
+                                            <label class="form-check-label" for="respiratorias">
+                                                Enfermedades respiratorias
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="suicidio" name="antecedentes-medicos[]" value="Intento de suicidio">
+                                            <label class="form-check-label" for="suicidio">
+                                                Intento de suicidio
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="otro-antecedente" name="antecedentes-medicos[]" value="Otro">
+                                            <label class="form-check-label" for="otro-antecedente">
+                                                Otro
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="ningun-antecedente" name="antecedentes-medicos[]" value="Ninguno">
+                                            <label class="form-check-label" for="ningun-antecedente">
+                                                Ninguna
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="especificar-antecedente" class="form-label">Especifique cuál otro antecedente médico familiar</label>
+                                    <input type="text" class="form-control" id="especificar-antecedente" name="especificar-antecedente">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 5: Vida Socioafectiva -->
+                    <div class="form-section" id="step-5">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="fas fa-smile me-2"></i> Vida Socioafectiva
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="pasatiempos" class="form-label required-field">¿Qué pasatiempos e intereses tienes?</label>
+                                            <input type="text" class="form-control" id="pasatiempos" name="pasatiempos" required>
+                                            <small class="form-text text-muted">Si no tiene ninguno, escriba "Ninguno" de ser más de uno separelos con una coma (,)</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="situaciones-feliz" class="form-label required-field">¿Qué situaciones te hacen feliz?</label>
+                                            <input type="text" class="form-control" id="situaciones-feliz" name="situaciones-feliz" required>
+                                            <small class="form-text text-muted">Si no tiene ninguna, escriba "Nada" de ser más de una separelas con una coma (,)</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="situaciones-triste" class="form-label required-field">¿Qué situaciones te hacen sentirte triste?</label>
+                                            <input type="text" class="form-control" id="situaciones-triste" name="situaciones-triste" required>
+                                            <small class="form-text text-muted">Si no tiene ninguna, escriba "Nada" de ser más de una separelas con una coma (,)</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="situaciones-enojo" class="form-label required-field">¿Qué situaciones hacen que te enojes?</label>
+                                            <input type="text" class="form-control" id="situaciones-enojo" name="situaciones-enojo" required>
+                                            <small class="form-text text-muted">Si no tiene ninguna, escriba "Nada" de ser más de una separelas con una coma (,)</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="resolver-problemas" class="form-label required-field">Cuando se te presenta algún problema, ¿Cómo lo resuelves?</label>
+                                            <select class="form-select" id="resolver-problemas" name="resolver-problemas" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Busca ayuda">Busca ayuda</option>
+                                                <option value="Busca soluciones">Busca soluciones</option>
+                                                <option value="Se aísla">Se aísla</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="actividades-menos-interes" class="form-label required-field">¿Qué actividades te generan menos interés?</label>
+                                            <input type="text" class="form-control" id="actividades-menos-interes" name="actividades-menos-interes" required>
+                                            <small class="form-text text-muted">Si no tiene ninguna, escriba "Nada" de ser más de una separelas con una coma (,)</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="gusta-ti" class="form-label required-field">¿Qué es lo que más te gusta de ti mismo?</label>
+                                            <input type="text" class="form-control" id="gusta-ti" name="gusta-ti" required>
+                                            <small class="form-text text-muted">Describe una o más cosas que te gustan de ti mismo</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="menos-gusta-ti" class="form-label required-field">¿Qué es lo que menos te gusta de ti mismo?</label>
+                                            <input type="text" class="form-control" id="menos-gusta-ti" name="menos-gusta-ti" required>
+                                            <small class="form-text text-muted">Describe una o más cosas que no te gustan de ti mismo</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="mejor-pasado" class="form-label required-field">¿Qué es lo mejor que te ha pasado en la vida?</label>
+                                            <input type="text" class="form-control" id="mejor-pasado" name="mejor-pasado" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="peor-pasado" class="form-label required-field">¿Qué es lo peor que te ha pasado en la vida?</label>
+                                            <input type="text" class="form-control" id="peor-pasado" name="peor-pasado" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="tiene-pareja" class="form-label required-field">¿Actualmente tienes pareja?</label>
+                                            <select class="form-select" id="tiene-pareja" name="tiene-pareja" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Si">Sí</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="relacion-pareja" class="form-label">¿Cómo es tu relación con tu pareja?</label>
+                                            <select class="form-select" id="relacion-pareja" name="relacion-pareja">
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Tensa (presión, incomodidad constante)">Tensa (presión, incomodidad constante)</option>
+                                                <option value="Conflictiva (desacuerdos frecuentes, malestar emocional)">Conflictiva (desacuerdos frecuentes, malestar emocional)</option>
+                                                <option value="Neutra (el ambiente es funcional, sin grandes tensiones ni muestras afectivas)">Neutra (el ambiente es funcional, sin grandes tensiones ni muestras afectivas)</option>
+                                                <option value="Calmada (tranquilidad, hay respeto, poca fricción)">Calmada (tranquilidad, hay respeto, poca fricción)</option>
+                                                <option value="Armoniosa (afectivo, colaboración y sentido de unión familiar)">Armoniosa (afectivo, colaboración y sentido de unión familiar)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="tiene-hijos" class="form-label required-field">¿Tienes hijos?</label>
+                                            <select class="form-select" id="tiene-hijos" name="tiene-hijos" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="si">Sí</option>
+                                                <option value="no">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="cantidad-hijos" class="form-label">¿Cuántos hijos tienes?</label>
+                                            <input type="number" class="form-control" id="cantidad-hijos" name="cantidad-hijos" min="0">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="relacion-hijos" class="form-label">¿Cómo es tu relación con tus hijos?</label>
+                                            <select class="form-select" id="relacion-hijos" name="relacion-hijos">
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Tensa (presión, incomodidad constante)">Tensa (presión, incomodidad constante)</option>
+                                                <option value="Conflictiva (desacuerdos frecuentes, malestar emocional)">Conflictiva (desacuerdos frecuentes, malestar emocional)</option>
+                                                <option value="Neutra (el ambiente es funcional, sin grandes tensiones ni muestras afectivas)">Neutra (el ambiente es funcional, sin grandes tensiones ni muestras afectivas)</option>
+                                                <option value="Calmada (tranquilidad, hay respeto, poca fricción)">Calmada (tranquilidad, hay respeto, poca fricción)</option>
+                                                <option value="Armoniosa (afectivo, colaboración y sentido de unión familiar)">Armoniosa (afectivo, colaboración y sentido de unión familiar)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="relacion-familia" class="form-label required-field">¿Cómo describirías tu relación con el resto de tu familia?</label>
+                                            <select class="form-select" id="relacion-familia" name="relacion-familia" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Tensa (presión, incomodidad constante)">Tensa (presión, incomodidad constante)</option>
+                                                <option value="Conflictiva (desacuerdos frecuentes, malestar emocional)">Conflictiva (desacuerdos frecuentes, malestar emocional)</option>
+                                                <option value="Neutra (el ambiente es funcional, sin grandes tensiones ni muestras afectivas)">Neutra (el ambiente es funcional, sin grandes tensiones ni muestras afectivas)</option>
+                                                <option value="Calmada (tranquilidad, hay respeto, poca fricción)">Calmada (tranquilidad, hay respeto, poca fricción)</option>
+                                                <option value="Armoniosa (afectivo, colaboración y sentido de unión familiar)">Armoniosa (afectivo, colaboración y sentido de unión familiar)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="relacion-companeros" class="form-label required-field">¿Cómo describirías tu relación con tus compañeros y vecinos?</label>
+                                            <select class="form-select" id="relacion-companeros" name="relacion-companeros" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Muy buena">Muy buena</option>
+                                                <option value="Buena">Buena</option>
+                                                <option value="Regular">Regular</option>
+                                                <option value="Mala">Mala</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="suenos" class="form-label required-field">¿Cuáles son tus sueños?</label>
+                                            <input type="text" class="form-control" id="suenos" name="suenos" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="futuro" class="form-label required-field">¿Cómo te ves en el futuro?</label>
+                                            <input type="text" class="form-control" id="futuro" name="futuro" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="posee-talento" class="form-label required-field">¿Posees algún talento?</label>
+                                            <select class="form-select" id="posee-talento" name="posee-talento" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Si">Sí</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="descripcion-talento" class="form-label">Describa el talento que posee</label>
+                                            <input type="text" class="form-control" id="descripcion-talento" name="descripcion-talento">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Participas en alguna de las siguiente actividad:</label><br>
+                                    <small class="form-text text-muted">Seleccione la o las actividades en las que participas.</small>
+                                    <div class="checkbox-grid mt-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="deportiva" name="actividades[]" value="Deportiva">
+                                            <label class="form-check-label" for="deportiva">
+                                                <i class="fas fa-running me-1"></i> Deportiva
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="cultural" name="actividades[]" value="Cultural">
+                                            <label class="form-check-label" for="cultural">
+                                                <i class="fas fa-theater-masks me-1"></i> Cultural
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="ambiental" name="actividades[]" value="Ambiental">
+                                            <label class="form-check-label" for="ambiental">
+                                                <i class="fas fa-leaf me-1"></i> Ambiental
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="religiosa" name="actividades[]" value="Religiosa">
+                                            <label class="form-check-label" for="religiosa">
+                                                <i class="fas fa-pray me-1"></i> Religiosa
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="otra-actividad" name="actividades[]" value="Otra">
+                                            <label class="form-check-label" for="otra-actividad">
+                                                <i class="fas fa-plus me-1"></i> Otra
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="ninguna-actividad" name="actividades[]" value="Ninguna">
+                                            <label class="form-check-label" for="ninguna-actividad">
+                                                <i class="fas fa-times-circle me-1"></i> Ninguna
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="mencionar-otra-actividad" class="form-label">Mencione la otra actividad en la que participas</label>
+                                    <input type="text" class="form-control" id="mencionar-otra-actividad" name="mencionar-otra-actividad">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 6: Entorno Comunitario -->
+                    <div class="form-section" id="step-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="fas fa-users me-2"></i> Entorno Comunitario
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="centro-salud" class="form-label required-field">¿Existe algún centro de salud, CDI o ambulatorios cercano a tu comunidad?</label>
+                                            <select class="form-select" id="centro-salud" name="centro-salud" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Si">Sí</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="escuela" class="form-label required-field">¿Existe alguna escuela, liceo o institución educativa cercana a tu comunidad?</label>
+                                            <select class="form-select" id="escuela" name="escuela" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Si">Sí</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="cooperativa" class="form-label required-field">¿Existe alguna cooperativa agrícola cercana a tu comunidad?</label>
+                                            <select class="form-select" id="cooperativa" name="cooperativa" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Si">Sí</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="consejo-comunal" class="form-label required-field">¿Existe algun consejo comunal u organización vecinal en tu comunidad?</label>
+                                            <select class="form-select" id="consejo-comunal" name="consejo-comunal" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Si">Sí</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="ong" class="form-label required-field">¿Existe alguna ONG o fundaciones cercano a tu comunidad?</label>
+                                            <select class="form-select" id="ong" name="ong" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Si">Sí</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="familia-participa" class="form-label required-field">¿Tu familia participa en actividades comunitarias?</label>
+                                            <select class="form-select" id="familia-participa" name="familia-participa" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Si">Sí</option>
+                                                <option value="A veces">A veces</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="miembro-pertenece" class="form-label required-field">¿Algún miembro de tu familia pertenece a organizaciones locales?</label>
+                                            <select class="form-select" id="miembro-pertenece" name="miembro-pertenece" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Si">Sí</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="cual-pertenece" class="form-label">¿A cuál pertenece?</label>
+                                            <input type="text" class="form-control" id="cual-pertenece" name="cual-pertenece">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="mujeres-jovenes-decisiones" class="form-label required-field">¿Participan mujeres/jóvenes en la toma de decisiones sobre el cacao?</label>
+                                            <select class="form-select" id="mujeres-jovenes-decisiones" name="mujeres-jovenes-decisiones" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Si">Sí</option>
+                                                <option value="No">No</option>
+                                                <option value="No realizamos actividades en haciendas cacaoteras">No realizamos actividades en haciendas cacaoteras</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="hijos-interes-cacao" class="form-label required-field">¿Hay interés de los hijos en continuar la actividad cacaotera?</label>
+                                            <select class="form-select" id="hijos-interes-cacao" name="hijos-interes-cacao" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Si">Sí</option>
+                                                <option value="No">No</option>
+                                                <option value="No realizamos actividades en haciendas cacaoteras">No realizamos actividades en haciendas cacaoteras</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 col-sm-12">
+                                        <div class="form-group">
+                                            <label for="nivel-integracion" class="form-label required-field">¿Cómo es el nivel de integración comunitaria de tu familia?</label>
+                                            <select class="form-select" id="nivel-integracion" name="nivel-integracion" required>
+                                                <option value="" selected disabled>Seleccione una opción</option>
+                                                <option value="Alta">Alta</option>
+                                                <option value="Media">Media</option>
+                                                <option value="Baja">Baja</option>
+                                                <option value="Aislada">Aislada</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                   <!-- Step 7: San José en Casa -->
+                   <div class="form-section" id="step-7">
+                       <div class="card">
+                           <div class="card-header">
+                               <i class="fas fa-hand-holding-usd me-2"></i> Sobre el Proyecto San José en Casa
+                           </div>
+                           <div class="card-body">
+                               <div class="row">
+                                   <div class="col-lg-12 col-md-6 col-sm-12">
+                                       <div class="form-group">
+                                           <label for="prestamo-inversion" class="form-label required-field">Si recibieras algún tipo de apoyo del Proyecto San José en Casa ¿a qué lo destinarías?</label>
+                                           <select class="form-select" id="prestamo-inversion" name="prestamo-inversion" required>
+                                               <option value="" selected disabled>Seleccione una opción</option>
+                                               <option value="Educacion">Educación</option>
+                                               <option value="Adquisicion-terreno">Adquisición de terreno</option>
+                                               <option value="Vivienda">Vivienda</option>
+                                               <option value="Enseres y/o electrodomésticos">Enseres y/o electrodomésticos</option>
+                                           </select>
+                                       </div>
+                                   </div>
+                                   
+                                   <!-- Campo para Adquisición de terreno -->
+                                   <div class="col-lg-12 col-md-6 col-sm-12" id="posibilidades-terrenos-container" style="display: none;">
+                                       <div class="form-group">
+                                           <label for="posibilidades-terrenos" class="form-label">¿Has considerado algunas posibilidades de terrenos?</label>
+                                           <input type="text" class="form-control" id="posibilidades-terrenos" name="posibilidades-terrenos">
+                                           <small class="form-text text-muted">(Indique ubicación y costos aproximados)</small>
+                                       </div>
+                                   </div>
+                                   
+                                   <!-- Contenedor para opciones de vivienda -->
+                                   <div class="col-lg-6 col-md-6 col-sm-12" id="necesidades-vivienda-container" style="display: none;">
+                                       <div class="form-group">
+                                           <label for="necesidades-vivienda-select" class="form-label">En cuanto a la vivienda ¿qué necesitas?</label>
+                                           <select class="form-select" id="necesidades-vivienda-select" name="necesidades-vivienda-select">
+                                               <option value="" selected disabled>Seleccione una opción</option>
+                                               <option value="compra-vivienda">Compra de vivienda</option>
+                                               <option value="reparacion-vivienda">Reparación de vivienda</option>
+                                               <option value="ampliacion-vivienda">Ampliación de vivienda</option>
+                                           </select>
+                                       </div>
+                                   </div>
+                                   
+                                   <!-- Campos específicos para cada opción de vivienda -->
+                                   <div class="col-lg-6 col-md-6 col-sm-12" id="compra-vivienda-posibilidades-container" style="display: none;">
+                                       <div class="form-group">
+                                           <label for="compra-vivienda-posibilidades" class="form-label">Para la compra de vivienda, indique si ha considerado algunas posibilidades</label>
+                                           <input type="text" class="form-control" id="compra-vivienda-posibilidades" name="compra-vivienda-posibilidades">
+                                           <small class="form-text text-muted">(ubicación y costos aproximados)</small>
+                                       </div>
+                                   </div>
+                                   
+                                   <div class="col-lg-6 col-md-6 col-sm-12" id="reparacion-vivienda-prioritarias-container" style="display: none;">
+                                       <div class="form-group">
+                                           <label for="reparacion-vivienda-prioritarias" class="form-label">Para reparación de vivienda, indique las reparaciones prioritarias a realizar</label>
+                                           <input type="text" class="form-control" id="reparacion-vivienda-prioritarias" name="reparacion-vivienda-prioritarias">
+                                       </div>
+                                   </div>
+                                   
+                                   <div class="col-lg-6 col-md-6 col-sm-12" id="ampliacion-vivienda-areas-container" style="display: none;">
+                                       <div class="form-group">
+                                           <label for="ampliacion-vivienda-areas" class="form-label">Para ampliación de vivienda, indique las áreas que serán construidas</label>
+                                           <input type="text" class="form-control" id="ampliacion-vivienda-areas" name="ampliacion-vivienda-areas">
+                                       </div>
+                                   </div>
+                               </div>
+                               <div class="row">
+                                   <div class="col-lg-4 col-md-6 col-sm-12">
+                                       <div class="form-group">
+                                           <label for="prestamo-activo" class="form-label required-field">¿Posee alguna modalidad de préstamos activo en la empresa o fuera de ella?</label>
+                                           <select class="form-select" id="prestamo-activo" name="prestamo-activo" required>
+                                               <option value="" selected disabled>Seleccione una opción</option>
+                                               <option value="Si">Sí</option>
+                                               <option value="No">No</option>
+                                           </select>
+                                           <small class="form-text text-muted">(Préstamos en salud, sam, cooperativa, cachea, entre otros)</small>
+                                       </div>
+                                   </div>
+                                   <div class="col-lg-4 col-md-6 col-sm-12">
+                                       <div class="form-group">
+                                           <label for="modalidad-prestamo" class="form-label">Describa la modalidad de préstamo activa</label>
+                                           <input type="text" class="form-control" id="modalidad-prestamo" name="modalidad-prestamo">
+                                       </div>
+                                   </div>
+                                   <div class="col-lg-4 col-md-6 col-sm-12">
+                                       <div class="form-group">
+                                           <label for="monto-prestamo" class="form-label">Ingrese el monto de la modalidad de préstamo que tienes activa</label>
+                                           <input type="number" class="form-control" id="monto-prestamo" name="monto-prestamo" step="0.01" min="0">
+                                       </div>
+                                   </div>
+                               </div>
+                           </div>
+                       </div>
+                   </div>
+                    
+                    <!-- Step 8: Para Finalizar -->
+                    <div class="form-section" id="step-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="fas fa-check me-2"></i> Para Finalizar
+                            </div>
+                            <div class="card-body">
+                                <div class="info-box">
+                                    <i class="fas fa-info-circle me-2"></i> Si tienes alguna pregunta, duda o sugerencia que quieres hacer este es el momento correcto... Este campo no es obligatorio. 
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="observaciones" class="form-label">¿Tienes alguna observación?</label>
+                                    <textarea class="form-control" id="observaciones" name="observaciones" rows="5"></textarea>
+                                </div>
+                                
+                                <!-- Busca este bloque en el paso 8 y reemplázalo -->
+                                <div class="row mt-4">
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" required id="confirmacion" name="confirmacion">
+                                            <label class="form-check-label" for="confirmacion">
+                                                Confirmo que toda la información proporcionada es verídica y autorizo su uso sólo para los fines del Proyecto <b>San José en Casa</b>.
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                    <!-- Navigation Buttons -->
+                    <div class="navigation-buttons">
+                        <button type="button" class="btn btn-secondary" id="prev-btn" disabled>
+                            <i class="fas fa-arrow-left me-2"></i> Anterior
+                        </button>
+                        
+                        <div class="buttons-right-group">
+                            <button type="button" class="btn btn-success" id="next-btn">
+                                Siguiente <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                            <button type="button" class="btn btn-success d-none" id="submit-btn">
+                                <i class="fas fa-check me-2"></i> Finalizar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                
+                <!-- Preview Section -->
+                <div class="preview-container" id="preview-container">
+                    <h3 class="text-center mb-4">Verifique la información</h3>
+                    
+                    <div class="preview-section">
+                        <div class="preview-title">Datos Personales</div>
+                        <div id="preview-datos-personales"></div>
+                    </div>
+                    
+                    <div class="preview-section">
+                        <div class="preview-title">Datos Laborales</div>
+                        <div id="preview-datos-laborales"></div>
+                    </div>
+                    
+                    <div class="preview-section">
+                        <div class="preview-title">Composición Familiar</div>
+                        <div id="preview-composicion-familiar"></div>
+                    </div>
+                    
+                    <div class="preview-section">
+                        <div class="preview-title">Salud</div>
+                        <div id="preview-salud"></div>
+                    </div>
+                    
+                    <div class="preview-section">
+                        <div class="preview-title">Vida Socioafectiva</div>
+                        <div id="preview-vida-socioafectiva"></div>
+                    </div>
+                    
+                    <div class="preview-section">
+                        <div class="preview-title">Entorno Comunitario</div>
+                        <div id="preview-entorno-comunitario"></div>
+                    </div>
+                    
+                    <div class="preview-section">
+                        <div class="preview-title">San José en Casa</div>
+                        <div id="preview-programa-prestamos"></div>
+                    </div>
+                    
+                    <div class="preview-section">
+                        <div class="preview-title">Observaciones</div>
+                        <div id="preview-observaciones"></div>
+                    </div>
+                    
+                    <!-- Preview Section Navigation Buttons -->
+                    <div class="navigation-buttons">
+                        <button type="button" class="btn btn-secondary" id="back-to-form-btn">
+                            <i class="fas fa-arrow-left me-2"></i> Volver al Formulario
+                        </button>
+                        
+                        <button type="button" class="btn btn-success" id="generate-pdf-btn">
+                            <i class="fas fa-file-pdf me-2"></i> Enviar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer-container">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+                <p class="mb-0">&copy; 2025 Proyecto San José en Casa. Todos los derechos reservados.</p>
+                <a href="login.php" class="btn btn-outline-light">
+                    <i class="fas fa-user"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript -->
+    <script>
+        $(document).ready(function() {
+            // *** ALERTA DE BIENVENIDA AL CARGAR LA PÁGINA ***
+            Swal.fire({
+                            title: 'Proyecto San José en Casa',
+                            html: `Con el propósito de seguir promoviendo una cultura organizacional comprometida con el bienestar integral y la calidad de vida de los colaboradores del Grupo San José en la Península de Paria, hemos diseñado el Proyecto San José en Casa.<br><br>
+                            
+                            A continuación, te presentamos esta encuesta que permitirá comprender más de cerca tu realidad personal y familiar, tus necesidades, prioridades y fortalezas. Esta herramienta orientará estratégicamente las iniciativas y recursos organizacionales, asegurando que respondan con pertinencia, equidad y sentido humano a los desafíos y aspiraciones de sus colaboradores.`,
+                            icon: 'info',
+                            confirmButtonText: 'Entendido',
+                            confirmButtonColor: '#3085d6',
+                            backdrop: `rgba(0,0,0,0.6)`
+                        });
+
+            let currentStep = 1;
+            const totalSteps = 8;
+            
+            // Update progress bar
+            function updateProgressBar() {
+                const progress = (currentStep / totalSteps) * 100;
+                $('.progress-bar').css('width', progress + '%').attr('aria-valuenow', progress);
+                $('#progress-percentage').text(Math.round(progress) + '%');
+            }
+            
+            // Show current step
+            function showStep(step) {
+                $('.form-section').removeClass('active');
+                $('#step-' + step).addClass('active');
+                
+                $('.wizard-step').removeClass('active');
+                $('.wizard-step[data-step="' + step + '"]').addClass('active');
+                
+                for (let i = 1; i < step; i++) {
+                    $('.wizard-step[data-step="' + i + '"]').addClass('completed');
+                }
+                
+                $('#prev-btn').prop('disabled', step === 1);
+                if (step === totalSteps) {
+                    $('#next-btn').addClass('d-none');
+                    $('#submit-btn').removeClass('d-none');
+                } else {
+                    $('#next-btn').removeClass('d-none');
+                    $('#submit-btn').addClass('d-none');
+                }
+                
+                updateProgressBar();
+                
+                $('html, body').animate({
+                    scrollTop: $('.wizard-container').offset().top - 20
+                }, 300);
+            }
+            
+            // Validate current step
+            function validateStep(step) {
+                let isValid = true;
+                const currentFormSection = $('#step-' + step);
+                
+                currentFormSection.find('input[required], select[required], textarea[required]').each(function() {
+                    if ($(this).attr('type') === 'radio') {
+                        const radioName = $(this).attr('name');
+                        if (!$(`input[name="${radioName}"]:checked`).val()) {
+                            isValid = false;
+                            $(this).addClass('is-invalid');
+                        } else {
+                            $(`input[name="${radioName}"]`).removeClass('is-invalid');
+                        }
+                    } else if (!$(this).val()) {
+                        isValid = false;
+                        $(this).addClass('is-invalid');
+                    } else {
+                        $(this).removeClass('is-invalid');
+                    }
+                });
+                
+                if (step === 3) {
+                    const cantidadPersonas = parseInt($('#cantidad-personas').val());
+                    for (let i = 1; i <= cantidadPersonas; i++) {
+                        $(`#familiar-${i} input[required], #familiar-${i} select[required]`).each(function() {
+                            if (!$(this).val()) {
+                                isValid = false;
+                                $(this).addClass('is-invalid');
+                            } else {
+                                $(this).removeClass('is-invalid');
+                            }
+                        });
+                    }
+                }
+                
+                return isValid;
+            }
+            
+            // *** FUNCIÓN SWEETALERT2 PARA NOTIFICACIONES ***
+            function showToast(message, type = 'info') {
+                const Toast = Swal.mixin({
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    timerProgressBar: true,
+                    didOpen: (toast) => {
+                        toast.addEventListener('mouseenter', Swal.stopTimer)
+                        toast.addEventListener('mouseleave', Swal.resumeTimer)
+                    }
+                });
+
+                let icon = 'info';
+                switch(type) {
+                    case 'success': icon = 'success'; break;
+                    case 'error': icon = 'error'; break;
+                    case 'warning': icon = 'warning'; break;
+                }
+
+                Toast.fire({
+                    icon: icon,
+                    title: message
+                });
+            }
+            
+            // Generate family member fields
+            function generateFamilyMemberFields(index) {
+                const familiarHtml = `
+                    <div class="familiar-container" id="familiar-${index}">
+                        <div class="familiar-header">Familiar ${index}</div>
+                        <div class="row">
+                            <div class="col-lg-4 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label for="nombre-familiar-${index}" class="form-label required-field">Nombre y Apellido del familiar ${index}</label>
+                                    <input type="text" class="form-control" id="nombre-familiar-${index}" name="nombre_familiar_${index}" required>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label for="parentesco-familiar-${index}" class="form-label required-field">Parentesco del familiar ${index}</label>
+                                    <select class="form-select" id="parentesco-familiar-${index}" name="parentesco_familiar_${index}" required>
+                                        <option value="" selected disabled>Seleccione una opción</option>
+                                        <option value="Esposo/a o pareja">Esposo/a o pareja</option>
+                                        <option value="Madre / Padre">Madre / Padre</option>
+                                        <option value="Hermano/a">Hermano/a</option>
+                                        <option value="Abuelo/a">Abuelo/a</option>
+                                        <option value="Hijo/a">Hijo/a</option>
+                                        <option value="Nieto/a">Nieto/a</option>
+                                        <option value="Tío/a">Tío/a</option>
+                                        <option value="Sobrino/a">Sobrino/a</option>
+                                        <option value="Primo/a">Primo/a</option>
+                                        <option value="Cuñado/a">Cuñado/a</option>
+                                        <option value="Nuera">Nuera</option>
+                                        <option value="Yerno">Yerno</option>
+                                        <option value="Suegro/a">Suegro/a</option>
+                                        <option value="Madrastra / Padrastro">Madrastra / Padrastro</option>
+                                        <option value="Hijastro/a">Hijastro/a</option>
+                                        <option value="Bisnieto/a">Bisnieto/a</option>
+                                        <option value="Bisabuelo/a">Bisabuelo/a</option>
+                                        <option value="Hermano/a de crianza">Hermano/a de crianza</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label for="edad-familiar-${index}" class="form-label required-field">Edad del familiar ${index}</label>
+                                    <input type="number" class="form-control" id="edad-familiar-${index}" name="edad_familiar_${index}" min="0" max="120" required>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label for="escolaridad-familiar-${index}" class="form-label required-field">Escolaridad del familiar ${index}</label>
+                                    <select class="form-select" id="escolaridad-familiar-${index}" name="escolaridad_familiar_${index}" required>
+                                        <option value="" selected disabled>Seleccione una opción</option>
+                                        <option value="Educación inicial / preescolar">Educación inicial / preescolar</option>
+                                        <option value="Primaria completa">Primaria completa</option>
+                                        <option value="Primaria incompleta">Primaria incompleta</option>
+                                        <option value="Secundaria completa">Secundaria completa</option>
+                                        <option value="Secundaria incompleta">Secundaria incompleta</option>
+                                        <option value="Técnico superior universitario completo">Técnico superior universitario completo</option>
+                                        <option value="Técnico superior universitario incompleto">Técnico superior universitario incompleto</option>
+                                        <option value="Universitario completo">Universitario completo</option>
+                                        <option value="Universitario incompleto">Universitario incompleto</option>
+                                        <option value="Postgrado (especialización, maestría, doctorado)">Postgrado (especialización, maestría, doctorado)</option>
+                                        <option value="Aun no tiene edad para estudiar">Aun no tiene edad para estudiar</option>
+                                        <option value="No ha estudiado">No ha estudiado</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label for="ocupacion-familiar-${index}" class="form-label required-field">Ocupación del familiar ${index}</label>
+                                    <input type="text" class="form-control" id="ocupacion-familiar-${index}" name="ocupacion_familiar_${index}" required>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label for="depende-familiar-${index}" class="form-label required-field">Depende de usted el familiar ${index}</label>
+                                    <select class="form-select depende-familiar" id="depende-familiar-${index}" name="depende_familiar_${index}" required>
+                                        <option value="" selected disabled>Seleccione una opción</option>
+                                        <option value="si">Sí</option>
+                                        <option value="no">No</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-12 col-md-6 col-sm-12 tipo-dependencia-group" id="tipo-dependencia-group-${index}" style="display: none;">
+                                <div class="form-group">
+                                    <label for="tipo-dependencia-${index}" class="form-label required-field">Tipo de dependencia</label>
+                                    <input type="text" class="form-control" id="tipo-dependencia-${index}" name="tipo_dependencia_${index}">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                return familiarHtml;
+            }
+            
+            // Handle change in cantidad-personas
+            $('#cantidad-personas').on('change', function() {
+                const cantidad = parseInt($(this).val());
+                const container = $('#familiares-container');
+                
+                container.empty();
+                
+                for (let i = 1; i <= cantidad; i++) {
+                    container.append(generateFamilyMemberFields(i));
+                }
+                
+                $('.depende-familiar').on('change', function() {
+                    const familiarIndex = $(this).attr('id').split('-')[2];
+                    const tipoDependenciaGroup = $(`#tipo-dependencia-group-${familiarIndex}`);
+                    
+                    if ($(this).val() === 'si') {
+                        tipoDependenciaGroup.show();
+                        $(`#tipo-dependencia-${familiarIndex}`).prop('required', true);
+                    } else {
+                        tipoDependenciaGroup.hide();
+                        $(`#tipo-dependencia-${familiarIndex}`).prop('required', false).val('');
+                    }
+                });
+            });
+
+            // *** MANEJADORES DE CAMPOS CONDICIONALES (SELECTS) ***
+            
+            // Manejar cambios en el campo de préstamo-inversión
+            $('#prestamo-inversion').change(function() {
+                const valorSeleccionado = $(this).val();
+                
+                $('#posibilidades-terrenos-container').hide();
+                $('#necesidades-vivienda-container').hide();
+                $('#compra-vivienda-posibilidades-container').hide();
+                $('#reparacion-vivienda-prioritarias-container').hide();
+                $('#ampliacion-vivienda-areas-container').hide();
+                
+                if (valorSeleccionado === 'Adquisicion-terreno') {
+                    $('#posibilidades-terrenos-container').show();
+                } else if (valorSeleccionado === 'Vivienda') {
+                    $('#necesidades-vivienda-container').show();
+                }
+            });
+
+            $('#necesidades-vivienda-select').change(function() {
+                const valorSeleccionado = $(this).val();
+                
+                $('#compra-vivienda-posibilidades-container').hide();
+                $('#reparacion-vivienda-prioritarias-container').hide();
+                $('#ampliacion-vivienda-areas-container').hide();
+                
+                if (valorSeleccionado === 'compra-vivienda') {
+                    $('#compra-vivienda-posibilidades-container').show();
+                } else if (valorSeleccionado === 'reparacion-vivienda') {
+                    $('#reparacion-vivienda-prioritarias-container').show();
+                } else if (valorSeleccionado === 'ampliacion-vivienda') {
+                    $('#ampliacion-vivienda-areas-container').show();
+                }
+            });
+            
+            $('#tiene-pareja').change(function() {
+                if ($(this).val() === 'No') {
+                    $('#relacion-pareja').prop('disabled', true).val('');
+                } else {
+                    $('#relacion-pareja').prop('disabled', false);
+                }
+            });
+
+            $('#tiene-hijos').change(function() {
+                if ($(this).val() === 'no') {
+                    $('#cantidad-hijos').prop('disabled', true).val('');
+                    $('#relacion-hijos').prop('disabled', true).val('');
+                } else {
+                    $('#cantidad-hijos').prop('disabled', false);
+                    $('#relacion-hijos').prop('disabled', false);
+                }
+            });
+
+            $('#enfermedad-cronica').change(function() {
+                if ($(this).val() === 'No') {
+                    $('#descripcion-enfermedad').prop('disabled', true).val('No o Ninguna');
+                } else {
+                    $('#descripcion-enfermedad').prop('disabled', false).val('');
+                }
+            });
+
+            $('#discapacidad').change(function() {
+                if ($(this).val() === 'No') {
+                    $('#descripcion-discapacidad').prop('disabled', true).val('No o Ninguna');
+                } else {
+                    $('#descripcion-discapacidad').prop('disabled', false).val('');
+                }
+            });
+
+            $('#posee-talento').change(function() {
+                if ($(this).val() === 'No') {
+                    $('#descripcion-talento').prop('disabled', true).val('');
+                } else {
+                    $('#descripcion-talento').prop('disabled', false);
+                }
+            });
+
+            $('#prestamo-activo').change(function() {
+                if ($(this).val() === 'No') {
+                    $('#modalidad-prestamo').prop('disabled', true).val('');
+                    $('#monto-prestamo').prop('disabled', true).val('');
+                } else {
+                    $('#modalidad-prestamo').prop('disabled', false);
+                    $('#monto-prestamo').prop('disabled', false);
+                }
+            });
+
+            $('#miembro-pertenece').change(function() {
+                if ($(this).val() === 'No') {
+                    $('#cual-pertenece').prop('disabled', true).val('');
+                } else {
+                    $('#cual-pertenece').prop('disabled', false);
+                }
+            });
+
+            $('#mujeres-jovenes-decisiones').change(function() {
+                if ($(this).val() === 'No realizamos actividades en haciendas cacaoteras') {
+                    $('#hijos-interes-cacao').prop('disabled', true).val('No realizamos actividades en haciendas cacaoteras');
+                } else {
+                    $('#hijos-interes-cacao').prop('disabled', false);
+                }
+            });
+            
+            // *** MANEJADORES PARA CHECKBOXES (CORREGIDOS Y AÑADIDOS) ***
+            
+            // Handle "ninguna" option for "Redes Sociales"
+            $('input[name="redes-sociales[]"]').change(function() {
+                // CORREGIDO: 'Ninguna' para que coincida con el value del HTML
+                if ($(this).val() === 'Ninguna' && $(this).prop('checked')) {
+                    $('input[name="redes-sociales[]"]').not(this).prop('checked', false);
+                } else if ($(this).val() !== 'Ninguna' && $(this).prop('checked')) {
+                    $('input[name="redes-sociales[]"][value="Ninguna"]').prop('checked', false);
+                }
+            });
+
+            // Handle "ninguno" option for "Condiciones Especiales"
+            $('input[name="condiciones-especiales[]"]').change(function() {
+                // CORREGIDO: 'Ninguno' para que coincida con el value del HTML
+                if ($(this).val() === 'Ninguno' && $(this).prop('checked')) {
+                    $('input[name="condiciones-especiales[]"]').not(this).prop('checked', false);
+                } else if ($(this).val() !== 'Ninguno' && $(this).prop('checked')) {
+                    $('input[name="condiciones-especiales[]"][value="Ninguno"]').prop('checked', false);
+                }
+            });
+
+            // Handle "ninguno" option for "Antecedentes Médicos"
+            $('input[name="antecedentes-medicos[]"]').change(function() {
+                // CORREGIDO: 'Ninguna' para que coincida con el value del HTML
+                if ($(this).val() === 'Ninguna' && $(this).prop('checked')) {
+                    $('input[name="antecedentes-medicos[]"]').not(this).prop('checked', false);
+                } else if ($(this).val() !== 'Ninguna' && $(this).prop('checked')) {
+                    $('input[name="antecedentes-medicos[]"][value="Ninguna"]').prop('checked', false);
+                }
+                
+                if ($(this).val() === 'Otro') {
+                    $('#especificar-antecedente').prop('disabled', !$(this).prop('checked'));
+                }
+            });
+
+            // Handle "ninguna" option for "Actividades"
+            $('input[name="actividades[]"]').change(function() {
+                // CORREGIDO: 'Ninguna' para que coincida con el value del HTML
+                if ($(this).val() === 'Ninguna' && $(this).prop('checked')) {
+                    $('input[name="actividades[]"]').not(this).prop('checked', false);
+                } else if ($(this).val() !== 'Ninguna' && $(this).prop('checked')) {
+                    $('input[name="actividades[]"][value="Ninguna"]').prop('checked', false);
+                }
+                
+                if ($(this).val() === 'Otra') {
+                    $('#mencionar-otra-actividad').prop('disabled', !$(this).prop('checked'));
+                }
+            });
+            
+            // *** FIN DE MANEJADORES DE CHECKBOXES ***
+            
+            // Next button click
+            $('#next-btn').click(function() {
+                if (validateStep(currentStep)) {
+                    if (currentStep < totalSteps) {
+                        currentStep++;
+                        showStep(currentStep);
+                    }
+                } else {
+                    showToast('Por favor, complete todos los campos obligatorios antes de continuar.', 'warning');
+                    
+                    if ($(window).width() <= 768) {
+                        const firstInvalid = $('.is-invalid').first();
+                        if (firstInvalid.length) {
+                            $('html, body').animate({
+                                scrollTop: firstInvalid.offset().top - 100
+                            }, 300);
+                        }
+                    }
+                }
+            });
+            
+            // Previous button click
+            $('#prev-btn').click(function() {
+                if (currentStep > 1) {
+                    currentStep--;
+                    showStep(currentStep);
+                }
+            });
+            
+            // Submit button click
+            $('#submit-btn').click(function() {
+                if (validateStep(currentStep)) {
+                    Swal.fire({
+                        title: '¿Está seguro?',
+                        text: '¿Desea finalizar el formulario y generar la vista previa?',
+                        icon: 'question',
+                        showCancelButton: true,
+                        confirmButtonColor: '#2d8659',
+                        cancelButtonColor: '#6c757d',
+                        confirmButtonText: 'Sí, finalizar',
+                        cancelButtonText: 'Cancelar'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            generatePreview();
+                            $('#sanjose-form').hide();
+                            $('#preview-container').show();
+                            showToast('Verifica que los datos que ingresaste sean correctos. De ser así seleccione Enviar.', 'success');
+                            
+                            if ($(window).width() <= 768) {
+                                $('html, body').animate({
+                                    scrollTop: $('.wizard-container').offset().top - 20
+                                }, 300);
+                            }
+                        }
+                    });
+                } else {
+                    showToast('Por favor, complete todos los campos obligatorios antes de continuar.', 'warning');
+                    
+                    if ($(window).width() <= 768) {
+                        const firstInvalid = $('.is-invalid').first();
+                        if (firstInvalid.length) {
+                            $('html, body').animate({
+                                scrollTop: firstInvalid.offset().top - 100
+                            }, 300);
+                        }
+                    }
+                }
+            });
+            
+            // Back to form button click
+            $('#back-to-form-btn').click(function() {
+                $('#preview-container').hide();
+                $('#sanjose-form').show();
+                
+                if ($(window).width() <= 768) {
+                    $('html, body').animate({
+                        scrollTop: $('.wizard-container').offset().top - 20
+                    }, 300);
+                }
+            });
+            
+            // Generate PDF button click
+             $('#generate-pdf-btn').click(function() {
+                Swal.fire({
+                    title: 'Procesando...',
+                    html: 'Guardando la información en la base de datos. Por favor espere...',
+                    timerProgressBar: true,
+                    didOpen: () => {
+                        Swal.showLoading();
+                    },
+                    allowOutsideClick: false
+                });
+
+                $.ajax({
+                    url: 'procesar_formulario.php',
+                    type: 'POST',
+                    data: $('#sanjose-form').serialize(),
+                    dataType: 'json',
+                    success: function(response) {
+                        
+                        if (response.status === 'duplicate_cedula') {
+                            Swal.fire({
+                                icon: 'warning',
+                                title: 'Cédula ya registrada',
+                                text: response.message,
+                                confirmButtonColor: '#f8bb86',
+                                confirmButtonText: 'Entendido'
+                            });
+
+                        } else if (response.status === 'success' || response.status === 'partial_success') {
+                            Swal.update({
+                                title: 'Generando PDF',
+                                html: 'La información se envió correctamente. Ahora generaremos un documento PDF a manera de comprobante que puedes guardar...'
+                            });
+
+                            $.ajax({
+                                url: 'generate_pdf.php',
+                                type: 'POST',
+                                data: $('#sanjose-form').serialize(),
+                                xhrFields: {
+                                    responseType: 'blob'
+                                },
+                                success: function(data) {
+                                    Swal.close();
+                                    
+                                    var a = document.createElement('a');
+                                    var url = window.URL.createObjectURL(data);
+                                    a.href = url;
+                                    a.download = 'Perfil_San_José_en_Casa.pdf';
+                                    document.body.appendChild(a);
+                                    a.click();
+                                    window.URL.revokeObjectURL(url);
+                                    document.body.removeChild(a);
+                                    
+                                    window.location.href = 'gracias.html';
+                                },
+                                error: function(xhr, status, error) {
+                                    Swal.close();
+                                    console.error('Error al generar PDF:', error);
+                                    
+                                    Swal.fire({
+                                        icon: 'warning',
+                                        title: 'Información Guardada',
+                                        html: response.message + '<br><br>Pero ocurrió un error al generar el PDF. Inténtelo de nuevo más tarde.',
+                                        confirmButtonColor: '#2d8659'
+                                    });
+                                }
+                            });
+
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error al Guardar',
+                                html: 'No se pudo guardar la información.<br><b>Detalles:</b> ' + response.message,
+                                confirmButtonColor: '#d33'
+                            });
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        Swal.close();
+                        console.error('Error al guardar datos:', error);
+                        
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error de Conexión',
+                            html: 'No se pudo conectar al servidor para guardar los datos. Revise su conexión e inténtelo de nuevo.',
+                            confirmButtonColor: '#d33'
+                        });
+                    }
+                });
+            });
+        
+            function generatePreview() {
+                // (El contenido de esta función no se ha modificado)
+                // Datos Personales
+                const datosPersonales = `
+                    <div class="preview-item"><span class="preview-label">Nombre completo:</span> ${$('#nombre-completo').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Cédula:</span> ${$('#cedula').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Género:</span> ${$('#genero').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Edad:</span> ${$('#edad').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Estado civil:</span> ${$('#estado-civil').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Dirección:</span> ${$('#municipio').val()}, ${$('#comunidad').val()}, ${$('#sector').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Teléfono:</span> ${$('#telefono').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Redes sociales:</span> ${$('input[name="redes-sociales[]"]:checked').map(function() { return $(this).val(); }).get().join(', ')}</div>
+                `;
+                $('#preview-datos-personales').html(datosPersonales);
+                
+                // Datos Laborales
+                const datosLaborales = `
+                    <div class="preview-item"><span class="preview-label">Cargo:</span> ${$('#cargo').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Fecha de ingreso:</span> ${$('#fecha-ingreso').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Tipo de contrato:</span> ${$('#tipo-contrato').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Unidad organizativa:</span> ${$('#unidad-organizativa').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Jornada laboral:</span> ${$('#jornada-laboral').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Salario:</span> ${$('#salario').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Periodicidad de pago:</span> ${$('#periodicidad-pago').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Condiciones especiales:</span> ${$('input[name="condiciones-especiales[]"]:checked').map(function() { return $(this).val(); }).get().join(', ')}</div>
+                `;
+                $('#preview-datos-laborales').html(datosLaborales);
+                
+                // Composición Familiar
+                let composicionFamiliar = `
+                    <div class="preview-item"><span class="preview-label">Cantidad de personas en el hogar:</span> ${$('#cantidad-personas').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Personas que aportan económicamente:</span> ${$('#cantidad-aportan').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Ocupación de quienes aportan:</span> ${$('#ocupacion-aportan').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Ingreso mensual familiar:</span> ${$('#ingreso-mensual-familiar').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Necesidad más inmediata a nivel familiar:</span> ${$('#necesidad-mas-inmediata').val()}</div>
+
+                `;
+                
+                const cantidadPersonas = parseInt($('#cantidad-personas').val());
+                for (let i = 1; i <= cantidadPersonas; i++) {
+                    const nombre = $(`#nombre-familiar-${i}`).val() || '';
+                    const parentesco = $(`#parentesco-familiar-${i}`).val() || '';
+                    const edad = $(`#edad-familiar-${i}`).val() || '';
+                    const escolaridad = $(`#escolaridad-familiar-${i}`).val() || '';
+                    const ocupacion = $(`#ocupacion-familiar-${i}`).val() || '';
+                    const depende = $(`#depende-familiar-${i}`).val() || '';
+                    const tipoDependencia = depende === 'si' ? $(`#tipo-dependencia-${i}`).val() || '' : 'No aplica';
+                    
+                    composicionFamiliar += `
+                        <div class="preview-item mt-3"><strong>Familiar ${i}:</strong></div>
+                        <div class="preview-item"><span class="preview-label">Nombre:</span> ${nombre}</div>
+                        <div class="preview-item"><span class="preview-label">Parentesco:</span> ${parentesco}</div>
+                        <div class="preview-item"><span class="preview-label">Edad:</span> ${edad}</div>
+                        <div class="preview-item"><span class="preview-label">Escolaridad:</span> ${escolaridad}</div>
+                        <div class="preview-item"><span class="preview-label">Ocupación:</span> ${ocupacion}</div>
+                        <div class="preview-item"><span class="preview-label">Depende de usted:</span> ${depende}</div>
+                        ${depende === 'si' ? `<div class="preview-item"><span class="preview-label">Tipo de dependencia:</span> ${tipoDependencia}</div>` : ''}
+                    `;
+                }
+                
+                $('#preview-composicion-familiar').html(composicionFamiliar);
+                
+                // Salud
+                const salud = `
+                    <div class="preview-item"><span class="preview-label">Estado general de salud:</span> ${$('#estado-salud').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Enfermedad crónica:</span> ${$('#enfermedad-cronica').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Descripción enfermedad:</span> ${$('#descripcion-enfermedad').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Acceso a servicios de salud:</span> ${$('#acceso-salud').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Discapacidad:</span> ${$('#discapacidad').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Descripción discapacidad:</span> ${$('#descripcion-discapacidad').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Antecedentes médicos:</span> ${$('input[name="antecedentes-medicos[]"]:checked').map(function() { return $(this).val(); }).get().join(', ')}</div>
+                    <div class="preview-item"><span class="preview-label">Otro antecedente:</span> ${$('#especificar-antecedente').val()}</div>
+                `;
+                $('#preview-salud').html(salud);
+                
+                // Vida Socioafectiva
+                const vidaSocioafectiva = `
+                    <div class="preview-item"><span class="preview-label">Pasatiempos e intereses:</span> ${$('#pasatiempos').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Situaciones que hacen feliz:</span> ${$('#situaciones-feliz').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Situaciones que hacen sentir triste:</span> ${$('#situaciones-triste').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Situaciones que hacen enojar:</span> ${$('#situaciones-enojo').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Cómo resuelve problemas:</span> ${$('#resolver-problemas').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Actividades con menos interés:</span> ${$('#actividades-menos-interes').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Lo que más le gusta de sí mismo:</span> ${$('#gusta-ti').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Lo que menos le gusta de sí mismo:</span> ${$('#menos-gusta-ti').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Lo mejor que le ha pasado:</span> ${$('#mejor-pasado').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Lo peor que le ha pasado:</span> ${$('#peor-pasado').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Tiene pareja:</span> ${$('#tiene-pareja').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Relación con pareja:</span> ${$('#relacion-pareja').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Tiene hijos:</span> ${$('#tiene-hijos').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Cantidad de hijos:</span> ${$('#cantidad-hijos').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Relación con hijos:</span> ${$('#relacion-hijos').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Relación con familia:</span> ${$('#relacion-familia').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Relación con compañeros y vecinos:</span> ${$('#relacion-companeros').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Actividades en las que participa:</span> ${$('input[name="actividades[]"]:checked').map(function() { return $(this).val(); }).get().join(', ')}</div>
+                    <div class="preview-item"><span class="preview-label">Otra actividad:</span> ${$('#mencionar-otra-actividad').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Sueños:</span> ${$('#suenos').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Visión de futuro:</span> ${$('#futuro').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Posee talento:</span> ${$('#posee-talento').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Descripción del talento:</span> ${$('#descripcion-talento').val()}</div>
+                `;
+                $('#preview-vida-socioafectiva').html(vidaSocioafectiva);
+                
+                // Entorno Comunitario
+                const entornoComunitario = `
+                    <div class="preview-item"><span class="preview-label">Centro de salud cercano:</span> ${$('#centro-salud').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Escuela cercana:</span> ${$('#escuela').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Cooperativa agrícola cercana:</span> ${$('#cooperativa').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Consejo comunal u organización vecinal:</span> ${$('#consejo-comunal').val()}</div>
+                    <div class="preview-item"><span class="preview-label">ONG o fundaciones cercanas:</span> ${$('#ong').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Familia participa en actividades comunitarias:</span> ${$('#familia-participa').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Miembro pertenece a organizaciones locales:</span> ${$('#miembro-pertenece').val()}</div>
+                    <div class="preview-item"><span class="preview-label">A cuál pertenece:</span> ${$('#cual-pertenece').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Participación de mujeres/jóvenes en decisiones sobre cacao:</span> ${$('#mujeres-jovenes-decisiones').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Interés de hijos en continuar actividad cacaotera:</span> ${$('#hijos-interes-cacao').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Nivel de integración comunitaria:</span> ${$('#nivel-integracion').val()}</div>
+                `;
+                $('#preview-entorno-comunitario').html(entornoComunitario);
+                
+                // Programa de Préstamos
+                let programaPrestamos = `
+                    <div class="preview-item"><span class="preview-label">Inversión de préstamo:</span> ${$('#prestamo-inversion').val()}</div>
+                `;
+                
+                if ($('#prestamo-inversion').val() === 'Adquisicion-terreno') {
+                    programaPrestamos += `<div class="preview-item"><span class="preview-label">Posibilidades de terrenos:</span> ${$('#posibilidades-terrenos').val()}</div>`;
+                }
+                
+                if ($('#prestamo-inversion').val() === 'Vivienda') {
+                    const viviendaSelect = $('#necesidades-vivienda-select').val();
+                    programaPrestamos += `<div class="preview-item"><span class="preview-label">Necesidad de vivienda:</span> ${viviendaSelect}</div>`;
+                    
+                    if (viviendaSelect === 'compra-vivienda') {
+                        programaPrestamos += `<div class="preview-item"><span class="preview-label">Posibilidades de compra de vivienda:</span> ${$('#compra-vivienda-posibilidades').val()}</div>`;
+                    } else if (viviendaSelect === 'reparacion-vivienda') {
+                        programaPrestamos += `<div class="preview-item"><span class="preview-label">Reparaciones prioritarias:</span> ${$('#reparacion-vivienda-prioritarias').val()}</div>`;
+                    } else if (viviendaSelect === 'ampliacion-vivienda') {
+                        programaPrestamos += `<div class="preview-item"><span class="preview-label">Áreas para ampliación:</span> ${$('#ampliacion-vivienda-areas').val()}</div>`;
+                    }
+                }
+                
+                programaPrestamos += `
+                    <div class="preview-item"><span class="preview-label">Préstamo activo:</span> ${$('#prestamo-activo').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Modalidad de préstamo:</span> ${$('#modalidad-prestamo').val()}</div>
+                    <div class="preview-item"><span class="preview-label">Monto del préstamo:</span> ${$('#monto-prestamo').val()}</div>
+                `;
+                
+                $('#preview-programa-prestamos').html(programaPrestamos);
+                
+                // Observaciones
+                const observaciones = `
+                    <div class="preview-item"><span class="preview-label">Observaciones:</span> ${$('#observaciones').val()}</div>
+                `;
+                $('#preview-observaciones').html(observaciones);
+            }
+            
+            // Initialize form
+            showStep(currentStep);
+
+            // *** INICIALIZAR ESTADO DE TODOS LOS CAMPOS DEPENDIENTES AL CARGAR LA PÁGINA ***
+            $('#tiene-pareja').trigger('change');
+            $('#tiene-hijos').trigger('change');
+            $('#enfermedad-cronica').trigger('change');
+            $('#discapacidad').trigger('change');
+            $('#posee-talento').trigger('change');
+            $('#prestamo-activo').trigger('change');
+            $('#miembro-pertenece').trigger('change');
+            $('#mujeres-jovenes-decisiones').trigger('change');
+            $('#prestamo-inversion').trigger('change');
+
+        });
+    </script>
+    </body>
+    </html>
+</body>
+</html>
